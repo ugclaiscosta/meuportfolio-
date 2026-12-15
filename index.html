@@ -268,7 +268,6 @@
   .tocando .play{opacity:0}
   .work-info{margin-top:12px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:12px 14px 13px;box-shadow:var(--shadow-soft);text-align:center}
   .work h4{margin:0;font-size:1.08rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
-  .work p{font-style:italic;color:var(--muted);font-size:.95rem;line-height:1.35;margin-top:2px}
 
   /* Fototeca */
   .fototeca{margin-top:clamp(64px,8vw,104px);padding:26px 26px 22px}
@@ -456,7 +455,6 @@
     .works-grid .play{width:48px;height:48px;margin-left:-24px;bottom:14px}
     .work-info{padding:10px 8px 11px}
     .work h4{font-size:.98rem}
-    .work p{font-size:.86rem}
     .filters{border-radius:24px}
     .chip{padding:.5rem .9rem}
     .fototeca{padding:20px 12px 18px}
@@ -879,7 +877,7 @@ const NICHOS = [
 ];
 
 /* Galeria de trabalhos.
-   titulo: nome do trabalho | nicho: id do nicho acima | marca: nome da marca
+   titulo: nome interno, só para você se achar (não aparece no site) | nicho: id do nicho acima | marca: nome que aparece embaixo do vídeo
    formato: legenda do bloco de imagem
    video: link do vídeo (Instagram, YouTube, TikTok, Google Drive ou "midia/arquivo.mp4").
           Com vídeo, o cartão ganha um play e toca no player por cima da página. "" = sem vídeo.
@@ -889,18 +887,18 @@ const TRABALHOS = [
   /* Aplicativos */
   { titulo: "Aplicativo 01", nicho: "aplicativos", marca: "QuiMed",              formato: "vídeo 9:16", video: "https://youtube.com/shorts/YzcJ5irdy4Q", capa: "midia/video-aplicativos-01.jpg" },
   { titulo: "Aplicativo 02", nicho: "aplicativos", marca: "Added Today",         formato: "vídeo 9:16", video: "https://youtube.com/shorts/g7aoEsyxSeg", capa: "midia/video-aplicativos-02.jpg" },
-  /* Skincare */
-  { titulo: "Skincare 01",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/U00yvquO03k", capa: "midia/video-skincare-01.jpg" },
-  { titulo: "Skincare 02",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/arLDGwJe0HM", capa: "midia/video-skincare-02.jpg" },
-  { titulo: "Skincare 03",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/20DLdt5VZ_w", capa: "midia/video-skincare-03.jpg" },
-  { titulo: "Skincare 04",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/_6k4nVFP-Ec", capa: "midia/video-skincare-04.jpg" },
+  /* Skincare (marcas misturadas de propósito, para não repetir a mesma lado a lado) */
   { titulo: "Skincare 05",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/dc8--Zp5E4g", capa: "midia/video-skincare-05.jpg" },
+  { titulo: "Skincare 01",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/U00yvquO03k", capa: "midia/video-skincare-01.jpg" },
   { titulo: "Skincare 06",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/djCNin7stac", capa: "midia/video-skincare-06.jpg" },
-  { titulo: "Skincare 07",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/fRWZtw9_GCo", capa: "midia/video-skincare-07.jpg" },
+  { titulo: "Skincare 02",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/arLDGwJe0HM", capa: "midia/video-skincare-02.jpg" },
   { titulo: "Skincare 08",   nicho: "skincare",    marca: "CeraVe",              formato: "vídeo 9:16", video: "https://youtube.com/shorts/iPKm_f7tHrY", capa: "midia/video-skincare-08.jpg" },
-  { titulo: "Skincare 09",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/RDTq9CrALCI", capa: "midia/video-skincare-09.jpg" },
-  { titulo: "Skincare 10",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/76_3rEvrsX4", capa: "midia/video-skincare-10.jpg" },
   { titulo: "Skincare 11",   nicho: "skincare",    marca: "O Boticário",         formato: "vídeo 9:16", video: "https://youtube.com/shorts/IZkSBwVliWU", capa: "midia/video-skincare-11.jpg" },
+  { titulo: "Skincare 07",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/fRWZtw9_GCo", capa: "midia/video-skincare-07.jpg" },
+  { titulo: "Skincare 03",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/20DLdt5VZ_w", capa: "midia/video-skincare-03.jpg" },
+  { titulo: "Skincare 09",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/RDTq9CrALCI", capa: "midia/video-skincare-09.jpg" },
+  { titulo: "Skincare 04",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/_6k4nVFP-Ec", capa: "midia/video-skincare-04.jpg" },
+  { titulo: "Skincare 10",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/76_3rEvrsX4", capa: "midia/video-skincare-10.jpg" },
   /* Maquiagem */
   { titulo: "Maquiagem 01",  nicho: "maquiagem",   marca: "Quem Disse Berenice", formato: "vídeo 9:16", video: "https://youtube.com/shorts/DRayDO5oLKc", capa: "midia/video-maquiagem-01.jpg" },
   { titulo: "Maquiagem 02",  nicho: "maquiagem",   marca: "Quem Disse Berenice", formato: "vídeo 9:16", video: "https://youtube.com/shorts/0Thdwyr5hS0", capa: "midia/video-maquiagem-02.jpg" },
@@ -1087,12 +1085,12 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
     const c = capaVideo(info, t.capa, degrades[i % 3], t.formato);
     let capa;
     if (info) {
-      capa = '<button type="button" class="work-play" data-video="' + esc(t.video) + '" data-titulo="' + esc(t.titulo) + '" aria-label="Assistir aqui: ' + esc(t.titulo) + ', ' + esc(t.marca) + '">' +
+      capa = '<button type="button" class="work-play" data-video="' + esc(t.video) + '" data-titulo="' + esc(t.marca) + '" aria-label="Assistir aqui: vídeo para ' + esc(t.marca) + '">' +
         '<span class="phone"><span class="ph ' + c.cls + '" aria-hidden="true">' + c.html + '<span class="play">' + ICONE_PLAY + '</span></span></span></button>';
     } else {
       capa = '<div class="phone"><div class="ph ' + c.cls + '" role="img" aria-label="Capa do trabalho ' + esc(t.titulo) + ' para ' + esc(t.marca) + '">' + c.html + '</div></div>';
     }
-    return '<article class="work">' + capa + '<div class="work-info"><h4>' + esc(t.titulo) + '</h4><p>' + esc(t.marca) + '</p></div></article>';
+    return '<article class="work">' + capa + '<div class="work-info"><h4>' + esc(t.marca) + '</h4></div></article>';
   }
 
   raiz.innerHTML = comTrabalho.map(n => {
