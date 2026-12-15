@@ -250,14 +250,22 @@
   .chip:hover{background:rgba(255,253,251,.55)}
   /* uma página para cada nicho, com todos os vídeos à mostra */
   .nicho{padding-top:clamp(64px,8vw,104px);scroll-margin-top:-10px}
-  .nicho .section-head{max-width:100%;margin-inline:auto;text-align:center;margin-bottom:38px}
-  .nicho h3{font-size:clamp(2.3rem,6vw,4.4rem);font-weight:800;letter-spacing:-.055em;line-height:1}
-  .nicho .section-head p{margin-inline:auto}
+  .nicho .section-head{max-width:100%;min-width:min(340px,100%);margin-bottom:30px;padding:16px 24px 20px}
+  .nicho h3{font-size:clamp(1.75rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.055em;line-height:1}
+  .nicho .section-head p{margin-top:.5rem;font-size:1rem}
   a.eyebrow{text-decoration:none;min-height:32px}
   a.eyebrow:hover{text-decoration:underline;text-underline-offset:4px}
-  .works-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 22px;margin-inline:auto;max-width:calc(var(--colunas) * 222px + (var(--colunas) - 1) * 22px)}
+  .works-grid{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:34px 22px}
   .work{width:222px}
   .work-play{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:40px}
+  /* prévia sem som ao passar o mouse. O iframe é mais alto que a moldura para o título do YouTube
+     ficar fora da área visível, e é montado 3 vezes maior e encolhido: a imagem sai mais nítida e
+     o botão de pausa que o YouTube mostra nos primeiros segundos fica pequeno. */
+  .previa{position:absolute;z-index:1;top:50%;left:50%;width:330%;height:calc(300% + 480px);border:0;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.3334);transition:opacity .35s}
+  video.previa{width:100%;height:100%;object-fit:cover;transform:translate(-50%,-50%)}
+  .work-play .play{z-index:2;transition:opacity .3s,scale .2s,background .2s}
+  .tocando .previa{opacity:1}
+  .tocando .play{opacity:0}
   .work-info{margin-top:12px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:12px 14px 13px;box-shadow:var(--shadow-soft);text-align:center}
   .work h4{margin:0;font-size:1.08rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
   .work p{font-style:italic;color:var(--muted);font-size:.95rem;line-height:1.35;margin-top:2px}
@@ -1086,11 +1094,6 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
     }
     return '<article class="work">' + capa + '<div class="work-info"><h4>' + esc(t.titulo) + '</h4><p>' + esc(t.marca) + '</p></div></article>';
   }
-  /* 4 ou 5 por linha no computador: escolhe o que deixa a última linha mais cheia */
-  function colunas(total) {
-    const sobra = c => (total % c || c) / c;
-    return sobra(4) > sobra(5) ? 4 : 5;
-  }
 
   raiz.innerHTML = comTrabalho.map(n => {
     const lista = TRABALHOS.filter(t => t.nicho === n.id);
@@ -1098,10 +1101,77 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
       '<div class="section-head"><div class="note-bar"><a class="eyebrow" href="#trabalhos">Todos os nichos</a><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>' +
       '<h3 id="titulo-nicho-' + esc(n.id) + '">' + esc(n.nome) + ' <span aria-hidden="true">' + esc(n.emoji || '') + '</span></h3>' +
       '<p>' + lista.length + (lista.length === 1 ? ' vídeo' : ' vídeos') + '. Toque para assistir.</p></div>' +
-      '<div class="works-grid' + (lista.length < 3 ? ' poucos' : '') + '" style="--colunas:' + colunas(lista.length) + '">' + lista.map(cartao).join('') + '</div>' +
+      '<div class="works-grid' + (lista.length < 3 ? ' poucos' : '') + '">' + lista.map(cartao).join('') + '</div>' +
       '</div></section>';
   }).join('');
   protegeCapas(raiz);
+})();
+
+/* Prévia: ao passar o mouse, o vídeo roda sem som dentro do próprio celular.
+   Clicar continua abrindo o player grande, com som. No toque (celular e tablet) não há prévia. */
+(function () {
+  if (reduzMovimento) return;
+  const raiz = document.getElementById('nichos');
+  const ESPERA = 180; /* evita carregar vídeos quando o mouse só está passando pela página */
+  let atual = null, midia = null, relogio = 0, sinal = 0, duracao = 0;
+
+  function para() {
+    clearTimeout(relogio);
+    clearInterval(sinal);
+    if (midia) midia.remove();
+    if (atual) atual.classList.remove('tocando');
+    atual = midia = null;
+    duracao = 0;
+  }
+  function toca(botao) {
+    const info = identificaVideo(botao.dataset.video);
+    if (!info || Player.aberto()) return;
+    if (info.tipo === 'mp4') {
+      midia = document.createElement('video');
+      midia.muted = midia.loop = midia.playsInline = true;
+      midia.addEventListener('playing', () => botao.classList.add('tocando'));
+      midia.src = info.src;
+    } else if (info.tipo === 'youtube' && location.protocol !== 'file:') {
+      const quadro = midia = document.createElement('iframe');
+      quadro.src = info.src + '&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1';
+      quadro.setAttribute('allow', 'autoplay; encrypted-media');
+      quadro.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      /* pede ao YouTube para avisar quando o vídeo começar: até lá a capa continua aparecendo */
+      sinal = setInterval(() => {
+        if (quadro.contentWindow) quadro.contentWindow.postMessage('{"event":"listening","id":"previa"}', 'https://www.youtube-nocookie.com');
+      }, 200);
+    } else return;
+    midia.className = 'previa';
+    midia.tabIndex = -1;
+    midia.setAttribute('aria-hidden', 'true');
+    botao.querySelector('.ph').appendChild(midia);
+    if (midia.play) { const p = midia.play(); if (p && p.catch) p.catch(() => {}); }
+  }
+  window.addEventListener('message', e => {
+    if (!midia || !atual || e.source !== midia.contentWindow || e.origin !== 'https://www.youtube-nocookie.com') return;
+    let d;
+    try { d = JSON.parse(e.data); } catch (err) { return; }
+    if (!d.info) return;
+    if (d.info.duration) duracao = d.info.duration;
+    if (d.info.currentTime > 0.1) {
+      clearInterval(sinal);
+      atual.classList.add('tocando');
+      /* volta ao começo antes do fim, para não aparecer a tela final do YouTube */
+      if (duracao > 2 && d.info.currentTime > duracao - 0.8) {
+        midia.contentWindow.postMessage('{"event":"command","func":"seekTo","args":[0,true]}', 'https://www.youtube-nocookie.com');
+      }
+    }
+  });
+  raiz.querySelectorAll('.work-play').forEach(botao => {
+    botao.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse') return;
+      para();
+      atual = botao;
+      relogio = setTimeout(() => toca(botao), ESPERA);
+    });
+    botao.addEventListener('pointerleave', para);
+    botao.addEventListener('click', para);
+  });
 })();
 
 /* Serviços */
