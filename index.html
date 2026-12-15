@@ -239,39 +239,31 @@
   .hl-metric-label{font-style:italic;font-size:.96rem}
   .hl-note{display:block;position:relative;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 22px 20px;box-shadow:var(--shadow-soft)}
   .hl-note .stk{left:-8px;top:-16px;font-size:1.7rem}
-  .hl-nicho,.work-tag{display:inline-block;padding:.22rem .75rem;border-radius:999px;background:var(--sand);font-size:.8rem;font-weight:600}
+  .hl-nicho{display:inline-block;padding:.22rem .75rem;border-radius:999px;background:var(--sand);font-size:.8rem;font-weight:600}
   .hl-title{display:block;font-weight:800;font-size:1.3rem;line-height:1.15;letter-spacing:-.03em;margin-top:.6rem}
   .hl-ctx{display:block;color:var(--muted);margin-top:.35rem;font-size:1rem;line-height:1.45}
   .hl-link{display:inline-block;margin-top:.75rem;font-weight:700;color:var(--caramel-dark);font-size:.98rem}
 
   /* ============ TRABALHOS ============ */
   .filters{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;padding:5px;margin-bottom:24px;border-radius:26px;background:#eadfd5;box-shadow:var(--shadow-soft)}
-  .chip{min-height:42px;padding:.5rem 1.1rem;border-radius:999px;border:0;background:none;cursor:pointer;font:500 .98rem/1 var(--font);transition:background .2s}
+  .chip{display:inline-flex;align-items:center;text-decoration:none;min-height:42px;padding:.5rem 1.1rem;border-radius:999px;border:0;background:none;cursor:pointer;font:500 .98rem/1 var(--font);transition:background .2s}
   .chip:hover{background:rgba(255,253,251,.55)}
-  .chip[aria-pressed="true"]{background:var(--white);font-weight:700;box-shadow:0 2px 8px rgba(59,40,32,.18)}
-  .works-grid{
-    display:grid;grid-auto-flow:column;grid-auto-columns:clamp(196px,18.6vw,222px);gap:20px;
-    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:8px;
-    padding:8px 8px 24px;margin-inline:-8px;scrollbar-width:thin;scrollbar-color:var(--caramel) transparent;
-  }
-  .work{scroll-snap-align:start}
-  .work[hidden]{display:none}
-  .work.pop{animation:pop .45s ease both}
-  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  /* uma página para cada nicho, com todos os vídeos à mostra */
+  .nicho{padding-top:clamp(64px,8vw,104px);scroll-margin-top:-10px}
+  .nicho .section-head{max-width:100%;margin-inline:auto;text-align:center;margin-bottom:38px}
+  .nicho h3{font-size:clamp(2.3rem,6vw,4.4rem);font-weight:800;letter-spacing:-.055em;line-height:1}
+  .nicho .section-head p{margin-inline:auto}
+  a.eyebrow{text-decoration:none;min-height:32px}
+  a.eyebrow:hover{text-decoration:underline;text-underline-offset:4px}
+  .works-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 22px;margin-inline:auto;max-width:calc(var(--colunas) * 222px + (var(--colunas) - 1) * 22px)}
+  .work{width:222px}
   .work-play{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:40px}
-  .work-info{margin-top:12px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:12px 14px 13px;box-shadow:var(--shadow-soft)}
-  .work h3{font-size:1.08rem;font-weight:800;margin-top:.5rem;letter-spacing:-.025em;line-height:1.15}
-  .work p{font-style:italic;color:var(--muted);font-size:.92rem;line-height:1.35}
-  .works-empty{background:var(--white);border-radius:18px;padding:20px 24px}
-  .carousel-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px}
-  .carousel-hint{margin-right:auto;background:var(--white);border-radius:999px;padding:.4rem 1rem;font-size:.92rem;box-shadow:var(--shadow-soft)}
-  .car-btn{width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:var(--brown);color:var(--cream);border:0;transition:background .2s}
-  .car-btn:hover{background:#523a2f}
-  .car-btn:disabled{background:#cdbdb0;color:var(--white);cursor:default}
-  .car-btn svg{width:22px;height:22px}
+  .work-info{margin-top:12px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:12px 14px 13px;box-shadow:var(--shadow-soft);text-align:center}
+  .work h4{margin:0;font-size:1.08rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+  .work p{font-style:italic;color:var(--muted);font-size:.95rem;line-height:1.35;margin-top:2px}
 
   /* Fototeca */
-  .fototeca{margin-top:56px;padding:26px 26px 22px}
+  .fototeca{margin-top:clamp(64px,8vw,104px);padding:26px 26px 22px}
   .fototeca h3{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800;letter-spacing:-.05em;margin-bottom:18px}
   .foto-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
   .foto-grid img{width:100%;aspect-ratio:1;object-fit:cover}
@@ -400,7 +392,7 @@
   .js .reveal.d2{transition-delay:.16s}
   .js .reveal.d3{transition-delay:.24s}
   /* Os cartões de vídeo ficam SEMPRE visíveis: não dependem da animação de entrada para aparecer. */
-  .js .hl-card.reveal,.js .work.reveal{opacity:1;transform:none}
+  .js .hl-card.reveal{opacity:1;transform:none}
 
   /* ============ RESPONSIVO ============ */
   @media (max-width:1120px){
@@ -444,11 +436,19 @@
     .bubble{font-size:.9rem}
     .bubble.b1{left:-6px;top:-36px}
     .ipad{margin-top:40px}
-    .carousel-hint{font-size:.82rem;padding:.4rem .8rem;white-space:nowrap}
     .form-card .field{padding-inline:1rem;gap:4px}
     .field input{font-size:1rem;padding-inline:.3rem}
     .bubble.b2{left:-8px}
-    .works-grid{grid-auto-columns:60vw;gap:16px}
+    .works-grid{gap:24px 12px}
+    .work{width:calc(50% - 6px)}
+    .works-grid.poucos .work:only-child{width:min(240px,72%)}
+    .works-grid .phone{padding:6px;border-radius:28px}
+    .works-grid .phone .ph{border-radius:23px}
+    .works-grid .phone::before{top:5px;height:13px;border-radius:0 0 10px 10px}
+    .works-grid .play{width:48px;height:48px;margin-left:-24px;bottom:14px}
+    .work-info{padding:10px 8px 11px}
+    .work h4{font-size:.98rem}
+    .work p{font-size:.86rem}
     .filters{border-radius:24px}
     .chip{padding:.5rem .9rem}
     .fototeca{padding:20px 12px 18px}
@@ -625,22 +625,14 @@
         <p>Escolha um nicho para ver os trabalhos daquele universo.</p>
         <span class="stk" style="right:-12px;bottom:-14px" aria-hidden="true">💋</span>
       </div>
-      <!-- Os botões e os cards são gerados pelos arrays NICHOS e TRABALHOS no script -->
-      <div class="filters" id="filters" role="group" aria-label="Filtrar trabalhos por nicho"></div>
-      <div class="works-carousel">
-        <div class="works-grid" id="works-grid" aria-live="polite"></div>
-        <div class="carousel-nav">
-          <p class="carousel-hint" aria-hidden="true">Arraste para o lado para ver mais</p>
-          <button class="car-btn" type="button" id="car-prev" aria-controls="works-grid" aria-label="Ver vídeos anteriores">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-          </button>
-          <button class="car-btn" type="button" id="car-next" aria-controls="works-grid" aria-label="Ver próximos vídeos">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-      </div>
-      <p class="works-empty" id="works-empty" hidden>Ainda não tem trabalho publicado neste nicho. Que tal ser a primeira marca?</p>
+      <!-- Atalhos e páginas de cada nicho são gerados pelos arrays NICHOS e TRABALHOS no script -->
+      <nav class="filters" id="filters" aria-label="Ir para um nicho"></nav>
+    </div>
 
+    <!-- Uma página por nicho, com todos os vídeos à mostra -->
+    <div id="nichos"></div>
+
+    <div class="container">
       <!-- Fototeca: as fotos vêm do array FOTOTECA no script -->
       <div class="window fototeca">
         <h3>Fototeca</h3>
@@ -861,20 +853,21 @@ const MARCAS = [
   { nome: "Litet",                logo: "midia/logo-litet.svg",                altura: 32 }
 ];
 
-/* Nichos dos botões de filtro (o id precisa ser igual ao "nicho" dos trabalhos).
-   Nicho sem nenhum trabalho fica escondido sozinho: quando você colocar um vídeo nele, o botão aparece. */
+/* Nichos (o id precisa ser igual ao "nicho" dos trabalhos).
+   Cada nicho com vídeo ganha a própria página, nesta ordem. Nicho sem vídeo não aparece:
+   quando você colocar um vídeo nele, a página e o atalho surgem sozinhos. */
 const NICHOS = [
-  { id: "aplicativos", nome: "Aplicativos" },
-  { id: "skincare",    nome: "Skincare e Autocuidado" },
-  { id: "maquiagem",   nome: "Maquiagem" },
-  { id: "cabelo",      nome: "Cabelo" },
-  { id: "acessorios",  nome: "Moda e Acessórios" },
-  { id: "beleza",      nome: "Beleza" },
-  { id: "moda",        nome: "Moda" },
-  { id: "casa",        nome: "Casa e decoração" },
-  { id: "fitness",     nome: "Fitness" },
-  { id: "pet",         nome: "Pet" },
-  { id: "tech",        nome: "Tech" }
+  { id: "aplicativos", emoji: "📱", nome: "Aplicativos" },
+  { id: "skincare",    emoji: "🧴", nome: "Skincare e Autocuidado" },
+  { id: "maquiagem",   emoji: "💄", nome: "Maquiagem" },
+  { id: "cabelo",      emoji: "💇", nome: "Cabelo" },
+  { id: "acessorios",  emoji: "👜", nome: "Moda e Acessórios" },
+  { id: "beleza",      emoji: "✨", nome: "Beleza" },
+  { id: "moda",        emoji: "👗", nome: "Moda" },
+  { id: "casa",        emoji: "🏡", nome: "Casa e decoração" },
+  { id: "fitness",     emoji: "💪", nome: "Fitness" },
+  { id: "pet",         emoji: "🐾", nome: "Pet" },
+  { id: "tech",        emoji: "💻", nome: "Tech" }
 ];
 
 /* Galeria de trabalhos.
@@ -982,10 +975,6 @@ const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').mat
 function esc(t) {
   return String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
-function nomeNicho(id) {
-  const n = NICHOS.find(x => x.id === id);
-  return n ? n.nome : id;
-}
 
 /* Reconhece o tipo de vídeo pelo link e monta o endereço do player embutido */
 function identificaVideo(url) {
@@ -1075,21 +1064,17 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
   track.innerHTML = '<ul>' + itens + '</ul><ul aria-hidden="true">' + itens + '</ul>';
 })();
 
-/* Trabalhos e filtros */
+/* Trabalhos: uma página por nicho, com todos os vídeos à mostra */
 (function () {
-  const filtros = document.getElementById('filters');
-  const grid = document.getElementById('works-grid');
-  const vazio = document.getElementById('works-empty');
-  const degrades = ['', 'ph-lime', 'ph-mix'];
-
-  /* só mostra o botão de nicho que tem pelo menos um trabalho */
   const comTrabalho = NICHOS.filter(n => TRABALHOS.some(t => t.nicho === n.id));
-  const botoes = [{ id: 'todos', nome: 'Todos' }].concat(comTrabalho);
-  filtros.innerHTML = botoes.map((n, i) =>
-    '<button type="button" class="chip" data-filtro="' + esc(n.id) + '" aria-pressed="' + (i === 0) + '">' + esc(n.nome) + '</button>'
+  const degrades = ['', 'ph-lime', 'ph-mix'];
+  const raiz = document.getElementById('nichos');
+
+  document.getElementById('filters').innerHTML = comTrabalho.map(n =>
+    '<a class="chip" href="#nicho-' + esc(n.id) + '">' + esc(n.nome) + '</a>'
   ).join('');
 
-  grid.innerHTML = TRABALHOS.map((t, i) => {
+  function cartao(t, i) {
     const info = identificaVideo(t.video);
     const c = capaVideo(info, t.capa, degrades[i % 3], t.formato);
     let capa;
@@ -1099,52 +1084,24 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
     } else {
       capa = '<div class="phone"><div class="ph ' + c.cls + '" role="img" aria-label="Capa do trabalho ' + esc(t.titulo) + ' para ' + esc(t.marca) + '">' + c.html + '</div></div>';
     }
-    return '<article class="work reveal" data-nicho="' + esc(t.nicho) + '">' + capa +
-      '<div class="work-info"><span class="work-tag">' + esc(nomeNicho(t.nicho)) + '</span>' +
-      '<h3>' + esc(t.titulo) + '</h3><p>' + esc(t.marca) + '</p></div></article>';
+    return '<article class="work">' + capa + '<div class="work-info"><h4>' + esc(t.titulo) + '</h4><p>' + esc(t.marca) + '</p></div></article>';
+  }
+  /* 4 ou 5 por linha no computador: escolhe o que deixa a última linha mais cheia */
+  function colunas(total) {
+    const sobra = c => (total % c || c) / c;
+    return sobra(4) > sobra(5) ? 4 : 5;
+  }
+
+  raiz.innerHTML = comTrabalho.map(n => {
+    const lista = TRABALHOS.filter(t => t.nicho === n.id);
+    return '<section class="nicho" id="nicho-' + esc(n.id) + '" aria-labelledby="titulo-nicho-' + esc(n.id) + '"><div class="container">' +
+      '<div class="section-head"><div class="note-bar"><a class="eyebrow" href="#trabalhos">Todos os nichos</a><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>' +
+      '<h3 id="titulo-nicho-' + esc(n.id) + '">' + esc(n.nome) + ' <span aria-hidden="true">' + esc(n.emoji || '') + '</span></h3>' +
+      '<p>' + lista.length + (lista.length === 1 ? ' vídeo' : ' vídeos') + '. Toque para assistir.</p></div>' +
+      '<div class="works-grid' + (lista.length < 3 ? ' poucos' : '') + '" style="--colunas:' + colunas(lista.length) + '">' + lista.map(cartao).join('') + '</div>' +
+      '</div></section>';
   }).join('');
-  protegeCapas(grid);
-
-  filtros.addEventListener('click', e => {
-    const btn = e.target.closest('.chip');
-    if (!btn) return;
-    const f = btn.dataset.filtro;
-    filtros.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    let visiveis = 0;
-    grid.querySelectorAll('.work').forEach(card => {
-      const mostra = f === 'todos' || card.dataset.nicho === f;
-      card.hidden = !mostra;
-      card.classList.remove('pop');
-      if (mostra) {
-        visiveis++;
-        card.classList.add('is-visible');
-        if (!reduzMovimento) { void card.offsetWidth; card.classList.add('pop'); }
-      }
-    });
-    vazio.hidden = visiveis > 0;
-    grid.scrollLeft = 0;
-    atualizaSetas();
-  });
-
-  /* setas do carrossel: andam um "bloco" de vídeos por vez */
-  const antes = document.getElementById('car-prev');
-  const depois = document.getElementById('car-next');
-  function passo() {
-    const card = grid.querySelector('.work:not([hidden])');
-    const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
-    const larg = card ? card.getBoundingClientRect().width + gap : 260;
-    return Math.max(larg, Math.floor(grid.clientWidth / larg) * larg);
-  }
-  function atualizaSetas() {
-    const max = grid.scrollWidth - grid.clientWidth - 2;
-    antes.disabled = grid.scrollLeft <= 2;
-    depois.disabled = grid.scrollLeft >= max;
-  }
-  antes.addEventListener('click', () => grid.scrollBy({ left: -passo(), behavior: reduzMovimento ? 'auto' : 'smooth' }));
-  depois.addEventListener('click', () => grid.scrollBy({ left: passo(), behavior: reduzMovimento ? 'auto' : 'smooth' }));
-  grid.addEventListener('scroll', atualizaSetas, { passive: true });
-  window.addEventListener('resize', atualizaSetas);
-  atualizaSetas();
+  protegeCapas(raiz);
 })();
 
 /* Serviços */
