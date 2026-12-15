@@ -197,9 +197,8 @@
   .brands{margin-top:20px;background:var(--white);border:1px solid var(--line);border-radius:999px;overflow:hidden;padding:13px 0;box-shadow:var(--shadow-soft)}
   .brands-track{display:flex;width:max-content;animation:marquee 40s linear infinite}
   .brands-track ul{display:flex;align-items:center}
-  .brands-track li{display:flex;align-items:center;gap:1.6rem;padding-right:1.6rem;white-space:nowrap;font-weight:700;font-size:1.12rem;letter-spacing:-.02em}
-  .brands-track li:nth-child(even){font-style:italic;font-weight:500}
-  .brands-track li::after{content:"";width:8px;height:8px;border-radius:50%;background:#f3a9cb}
+  .brands-track li{display:flex;align-items:center;height:44px;padding-right:clamp(38px,5vw,60px);white-space:nowrap;font-weight:700}
+  .brands-track img{width:auto;max-width:none;flex-shrink:0}
   .brands:hover .brands-track{animation-play-state:paused}
   @keyframes marquee{to{transform:translateX(-50%)}}
 
@@ -843,10 +842,20 @@ const DESTAQUES = [
     contexto: "Vídeo essencial para acabar com a dúvida recorrente de como usar o top." }
 ];
 
-/* Marcas da faixa da capa */
+/* Marcas da faixa da capa.
+   nome: lido por leitores de tela (e aparece escrito se a logo não carregar)
+   logo: arquivo na pasta midia | altura: tamanho da logo na faixa, em pontos */
 const MARCAS = [
-  "L'Oréal", "Pantene", "Azaleia", "Eudora", "OLX",
-  "Perplexity", "Inoar", "Ricca", "Quem Disse Berenice", "O Boticário"
+  { nome: "L'Oréal Paris",        logo: "midia/logo-loreal-paris.svg",         altura: 32 },
+  { nome: "Pantene",              logo: "midia/logo-pantene.svg",              altura: 22 },
+  { nome: "Azaleia",              logo: "midia/logo-azaleia.svg",              altura: 27 },
+  { nome: "Eudora",               logo: "midia/logo-eudora.png",               altura: 26 },
+  { nome: "OLX",                  logo: "midia/logo-olx.svg",                  altura: 40 },
+  { nome: "Perplexity",           logo: "midia/logo-perplexity.svg",           altura: 32 },
+  { nome: "Inoar",                logo: "midia/logo-inoar.png",                altura: 36 },
+  { nome: "Ricca",                logo: "midia/logo-ricca.png",                altura: 30 },
+  { nome: "Quem Disse, Berenice?", logo: "midia/logo-quem-disse-berenice.png", altura: 36 },
+  { nome: "O Boticário",          logo: "midia/logo-o-boticario.svg",          altura: 20 }
 ];
 
 /* Nichos dos botões de filtro (o id precisa ser igual ao "nicho" dos trabalhos).
@@ -1059,7 +1068,7 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
 /* Faixa de marcas (lista duplicada para o giro infinito) */
 (function () {
   const track = document.getElementById('brands-track');
-  const itens = MARCAS.map(m => '<li>' + esc(m) + '</li>').join('');
+  const itens = MARCAS.map(m => '<li><img src="' + esc(m.logo) + '" alt="' + esc(m.nome) + '" style="height:' + m.altura + 'px"></li>').join('');
   track.innerHTML = '<ul>' + itens + '</ul><ul aria-hidden="true">' + itens + '</ul>';
 })();
 
