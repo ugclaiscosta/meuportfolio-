@@ -388,6 +388,7 @@
   .video-frame.horizontal{width:min(92vw, calc(84vh * 16 / 9), 1100px);aspect-ratio:16/9}
   .video-frame.social{width:min(92vw, 400px);height:min(84vh, 760px);background:#fff}
   .video-frame iframe,.video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+  .video-frame iframe:fullscreen{width:100% !important;height:100% !important;transform:none !important}
   .video-frame.social iframe{background:#fff}
   .video-erro{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--cream);background:var(--brown)}
   .video-title{margin-top:14px;color:var(--cream);font-size:.98rem;text-align:center;max-width:92vw}
@@ -873,29 +874,39 @@ const NICHOS = [
          ("" usa a capa automática do YouTube ou do .mp4, ou o bloco com degradê) */
 const TRABALHOS = [
   /* Aplicativos */
-  { titulo: "Aplicativo 01",  nicho: "aplicativos", marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/YzcJ5irdy4Q", capa: "" },
+  { titulo: "Aplicativo 01", nicho: "aplicativos", marca: "QuiMed",              formato: "vídeo 9:16", video: "https://youtube.com/shorts/YzcJ5irdy4Q", capa: "midia/video-aplicativos-01.jpg" },
+  { titulo: "Aplicativo 02", nicho: "aplicativos", marca: "Added Today",         formato: "vídeo 9:16", video: "https://youtube.com/shorts/g7aoEsyxSeg", capa: "midia/video-aplicativos-02.jpg" },
   /* Skincare */
-  { titulo: "Skincare 01",    nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/U00yvquO03k", capa: "" },
-  { titulo: "Skincare 02",    nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/arLDGwJe0HM", capa: "" },
-  { titulo: "Skincare 03",    nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/20DLdt5VZ_w", capa: "" },
-  { titulo: "Skincare 04",    nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/_6k4nVFP-Ec", capa: "" },
-  { titulo: "Skincare 05",    nicho: "skincare",    marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/dc8--Zp5E4g", capa: "" },
-  { titulo: "Skincare 06",    nicho: "skincare",    marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/djCNin7stac", capa: "" },
-  { titulo: "Skincare 07",    nicho: "skincare",    marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/fRWZtw9_GCo", capa: "" },
-  { titulo: "Skincare 08",    nicho: "skincare",    marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/iPKm_f7tHrY", capa: "" },
-  { titulo: "Skincare 09",    nicho: "skincare",    marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/RDTq9CrALCI", capa: "" },
-  { titulo: "Skincare 10",    nicho: "skincare",    marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/76_3rEvrsX4", capa: "" },
+  { titulo: "Skincare 01",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/U00yvquO03k", capa: "midia/video-skincare-01.jpg" },
+  { titulo: "Skincare 02",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/arLDGwJe0HM", capa: "midia/video-skincare-02.jpg" },
+  { titulo: "Skincare 03",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/20DLdt5VZ_w", capa: "midia/video-skincare-03.jpg" },
+  { titulo: "Skincare 04",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/_6k4nVFP-Ec", capa: "midia/video-skincare-04.jpg" },
+  { titulo: "Skincare 05",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/dc8--Zp5E4g", capa: "midia/video-skincare-05.jpg" },
+  { titulo: "Skincare 06",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/djCNin7stac", capa: "midia/video-skincare-06.jpg" },
+  { titulo: "Skincare 07",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/fRWZtw9_GCo", capa: "midia/video-skincare-07.jpg" },
+  { titulo: "Skincare 08",   nicho: "skincare",    marca: "CeraVe",              formato: "vídeo 9:16", video: "https://youtube.com/shorts/iPKm_f7tHrY", capa: "midia/video-skincare-08.jpg" },
+  { titulo: "Skincare 09",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/RDTq9CrALCI", capa: "midia/video-skincare-09.jpg" },
+  { titulo: "Skincare 10",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/76_3rEvrsX4", capa: "midia/video-skincare-10.jpg" },
+  { titulo: "Skincare 11",   nicho: "skincare",    marca: "O Boticário",         formato: "vídeo 9:16", video: "https://youtube.com/shorts/IZkSBwVliWU", capa: "midia/video-skincare-11.jpg" },
   /* Maquiagem */
-  { titulo: "Maquiagem 01",   nicho: "maquiagem",   marca: "Quem Disse Berenice", formato: "vídeo 9:16", video: "https://youtube.com/shorts/DRayDO5oLKc", capa: "" },
+  { titulo: "Maquiagem 01",  nicho: "maquiagem",   marca: "Quem Disse Berenice", formato: "vídeo 9:16", video: "https://youtube.com/shorts/DRayDO5oLKc", capa: "midia/video-maquiagem-01.jpg" },
+  { titulo: "Maquiagem 02",  nicho: "maquiagem",   marca: "Quem Disse Berenice", formato: "vídeo 9:16", video: "https://youtube.com/shorts/0Thdwyr5hS0", capa: "midia/video-maquiagem-02.jpg" },
   /* Cabelo */
-  { titulo: "Cabelo 01",      nicho: "cabelo",      marca: "Eudora",              formato: "vídeo 9:16", video: "https://youtube.com/shorts/oK9UBju-6R8", capa: "" },
+  { titulo: "Cabelo 01",     nicho: "cabelo",      marca: "Eudora",              formato: "vídeo 9:16", video: "https://youtube.com/shorts/oK9UBju-6R8", capa: "midia/video-cabelo-01.jpg" },
   /* Acessórios */
-  { titulo: "Acessórios 01",  nicho: "acessorios",  marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/P3S9Exe5b8k", capa: "" },
-  { titulo: "Acessórios 02",  nicho: "acessorios",  marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/YOdLHVZWyac", capa: "" },
-  { titulo: "Acessórios 03",  nicho: "acessorios",  marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/MxZrl6GlAJU", capa: "" },
-  { titulo: "Acessórios 04",  nicho: "acessorios",  marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/i96qYY4JU78", capa: "" },
-  { titulo: "Acessórios 05",  nicho: "acessorios",  marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/ge2vgNBII0U", capa: "" },
-  { titulo: "Acessórios 06",  nicho: "acessorios",  marca: "Marca a confirmar",   formato: "vídeo 9:16", video: "https://youtube.com/shorts/RqRoDcScTOc", capa: "" }
+  { titulo: "Acessórios 01", nicho: "acessorios",  marca: "Litet",               formato: "vídeo 9:16", video: "https://youtube.com/shorts/P3S9Exe5b8k", capa: "midia/video-acessorios-01.jpg" },
+  { titulo: "Acessórios 02", nicho: "acessorios",  marca: "Litet",               formato: "vídeo 9:16", video: "https://youtube.com/shorts/YOdLHVZWyac", capa: "midia/video-acessorios-02.jpg" },
+  { titulo: "Acessórios 03", nicho: "acessorios",  marca: "Litet",               formato: "vídeo 9:16", video: "https://youtube.com/shorts/MxZrl6GlAJU", capa: "midia/video-acessorios-03.jpg" },
+  { titulo: "Acessórios 04", nicho: "acessorios",  marca: "Litet",               formato: "vídeo 9:16", video: "https://youtube.com/shorts/i96qYY4JU78", capa: "midia/video-acessorios-04.jpg" },
+  { titulo: "Acessórios 05", nicho: "acessorios",  marca: "Artesanato em Cobre", formato: "vídeo 9:16", video: "https://youtube.com/shorts/ge2vgNBII0U", capa: "midia/video-acessorios-05.jpg" },
+  { titulo: "Acessórios 06", nicho: "acessorios",  marca: "Vyta",                formato: "vídeo 9:16", video: "https://youtube.com/shorts/RqRoDcScTOc", capa: "midia/video-acessorios-06.jpg" },
+  { titulo: "Acessórios 07", nicho: "acessorios",  marca: "Vyta",                formato: "vídeo 9:16", video: "https://youtube.com/shorts/95hYIRp2YgU", capa: "midia/video-acessorios-07.jpg" },
+  { titulo: "Acessórios 08", nicho: "acessorios",  marca: "Vyta",                formato: "vídeo 9:16", video: "https://youtube.com/shorts/O7jxLZVZ8hY", capa: "midia/video-acessorios-08.jpg" },
+  { titulo: "Acessórios 09", nicho: "acessorios",  marca: "Azaleia",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/4MKYnI2NZ5I", capa: "midia/video-acessorios-09.jpg" },
+  { titulo: "Acessórios 10", nicho: "acessorios",  marca: "Azaleia",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/FNta3MAyr7E", capa: "midia/video-acessorios-10.jpg" },
+  { titulo: "Acessórios 11", nicho: "acessorios",  marca: "Kafka",               formato: "vídeo 9:16", video: "https://youtube.com/shorts/E2S0swEfMqc", capa: "midia/video-acessorios-11.jpg" },
+  { titulo: "Acessórios 12", nicho: "acessorios",  marca: "Kafka",               formato: "vídeo 9:16", video: "https://youtube.com/shorts/c_3CgiCQ0kM", capa: "midia/video-acessorios-12.jpg" },
+  { titulo: "Acessórios 13", nicho: "acessorios",  marca: "Azaleia",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/Wz5KuSZWIyU", capa: "midia/video-acessorios-13.jpg" }
 ];
 
 /* Fototeca: fotos quadradas na pasta midia.
@@ -1256,6 +1267,17 @@ const Player = (function () {
   let ultimoFoco = null;
   let viaTeclado = false;
 
+  /* Qualidade alta por padrão: o YouTube escolhe a qualidade pelo tamanho do player.
+     Aqui o player é montado maior (até 1080 pontos de largura) e encolhido para caber na moldura.
+     O limite de 2 vezes mantém os botões do player em um tamanho bom de tocar. */
+  function altaQualidade(el) {
+    const largura = frame.clientWidth * (window.devicePixelRatio || 1);
+    const vezes = Math.min(2, Math.max(1, 1110 / (largura || 1110)));
+    el.style.width = el.style.height = (100 * vezes) + '%';
+    el.style.transform = 'scale(' + (1 / vezes) + ')';
+    el.style.transformOrigin = '0 0';
+  }
+
   function abre(url, titulo) {
     const info = identificaVideo(url) || { tipo: 'desconhecido' };
     frame.innerHTML = '';
@@ -1288,11 +1310,12 @@ const Player = (function () {
       el.setAttribute('allowfullscreen', '');
       el.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     }
-    frame.appendChild(el);
     tituloEl.textContent = titulo || '';
     ultimoFoco = document.activeElement;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    if (info.tipo === 'youtube' && el.tagName === 'IFRAME') altaQualidade(el);
+    frame.appendChild(el);
     fechar.focus();
     if (el.tagName === 'VIDEO') { const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); }
     /* Métrica (Umami): só registra se o script do Umami estiver no site */
