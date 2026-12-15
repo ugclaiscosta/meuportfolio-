@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laís Costa | Portfólio UGC</title>
 <meta name="description" content="Laís Costa, criadora UGC em Aracaju. Vídeos e fotos com criatividade com intenção para beleza, skincare, moda, casa, fitness, pet e tech.">
-<meta name="theme-color" content="#f7efe2">
+<meta name="theme-color" content="#f8f3ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fonte: a Helvetica Now Display é paga e não existe no Google Fonts.
@@ -13,367 +13,337 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 <style>
   /* ============ PALETA E BASE ============
-     Marrom #3b2820, rosa #f9cee2, caramelo #a67b5b e creme #f7efe2.
-     Visual: telas de iPhone e iPad (janela, AirDrop, Notas, Fototeca, Mensagens e Mail) sobre azulejo. */
+     Só marrom e seus subtons, do café ao creme.
+     Visual: iPad (capa, sobre) e iPhone (vídeos), com listas e botões no estilo iOS. */
   :root{
+    --espresso:#2a1a13;
     --brown:#3b2820;
-    --pink:#f9cee2;
-    --pink-soft:#fdeaf3;
+    --mocha:#6a4836;
     --caramel:#a67b5b;
-    --caramel-dark:#83593c; /* caramelo mais escuro, para letra pequena ficar legível no branco */
-    --cream:#f7efe2;
-    --sand:#f0e6da;
-    --white:#fffdfb;
-    --line:rgba(59,40,32,.13);
-    --muted:rgba(59,40,32,.78);
+    --caramel-dark:#7d5539; /* caramelo mais escuro, para letra pequena ficar legível no claro */
+    --latte:#dcc4ad;
+    --sand:#ede2d5;
+    --cream:#f8f3ec;
+    --white:#fffdfa;
+    --line:rgba(59,40,32,.14);
+    --line-dark:rgba(248,243,236,.16);
+    --muted:#6b5549;
     --font:'Helvetica Now Display','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
     --header-h:76px;
-    --tile:150px;
-    --shadow:0 18px 44px rgba(59,40,32,.2);
-    --shadow-soft:0 6px 20px rgba(59,40,32,.14);
+    --bezel:#150c08;
+    --shadow:0 30px 60px -24px rgba(42,26,19,.5);
+    --shadow-soft:0 10px 30px -14px rgba(42,26,19,.3);
   }
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 14px);-webkit-text-size-adjust:100%}
-  body{
-    margin:0;color:var(--brown);font-family:var(--font);font-size:1.0625rem;line-height:1.55;overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-    background-color:var(--cream);
-    background-image:linear-gradient(rgba(59,40,32,.62) 2px,transparent 2px),linear-gradient(90deg,rgba(59,40,32,.62) 2px,transparent 2px);
-    background-size:var(--tile) var(--tile);background-position:center top;
-  }
+  body{margin:0;color:var(--brown);background:var(--cream);font-family:var(--font);font-size:1.0625rem;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   img{max-width:100%;height:auto;display:block}
   a{color:inherit}
-  h1,h2,h3{font-family:var(--font);line-height:1;margin:0;letter-spacing:-.035em}
-  p{margin:0}
+  h1,h2,h3{font-family:var(--font);line-height:1.05;margin:0;letter-spacing:-.035em;text-wrap:balance}
+  p{margin:0;text-wrap:pretty}
   ul{margin:0;padding:0;list-style:none}
   button{font-family:inherit;color:inherit}
-  .container{width:min(1200px, 100% - 40px);margin-inline:auto}
-  .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--pink);color:var(--brown);padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none}
+  ::selection{background:var(--latte);color:var(--espresso)}
+  .container{width:min(1200px, 100% - 48px);margin-inline:auto}
+  .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--brown);color:var(--cream);padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none}
   .skip-link:focus{top:12px}
-  :focus-visible{outline:3px solid var(--caramel-dark);outline-offset:3px}
-  .section{padding:clamp(56px,7vw,92px) 0;position:relative;overflow-x:clip}
+  :focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
+  .section{padding:clamp(72px,9vw,128px) 0;position:relative;overflow-x:clip}
+  .dark{background:var(--espresso);color:var(--cream)}
 
-  /* adesivos de emoji */
-  .stk{position:absolute;pointer-events:none;line-height:1;font-size:2rem;z-index:3;font-style:normal}
+  .ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  /* ícones de app (traço simples sobre marrom) */
+  .app-ico{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;color:var(--cream);background:linear-gradient(165deg,#8a6248,#573a2b)}
+  .app-ico svg{width:28px;height:28px}
 
   /* botões no estilo iOS */
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;
     padding:.85rem 1.6rem;border-radius:999px;border:0;cursor:pointer;
-    font:700 1rem/1.1 var(--font);letter-spacing:-.01em;text-decoration:none;transition:background .2s, scale .2s;
+    font:600 1.02rem/1.1 var(--font);letter-spacing:-.01em;text-decoration:none;transition:background .2s, scale .2s;
   }
   .btn:active{scale:.97}
   .btn svg{width:18px;height:18px;flex-shrink:0}
-  .btn-lime{background:var(--brown);color:var(--cream)}
-  .btn-lime:hover{background:#523a2f}
-  .btn-ghost{background:var(--pink);color:var(--brown)}
-  .btn-ghost:hover{background:#f6bcd7}
+  .btn-main{background:var(--brown);color:var(--cream)}
+  .btn-main:hover{background:var(--mocha)}
+  .btn-light{background:var(--cream);color:var(--espresso)}
+  .btn-light:hover{background:var(--latte)}
+  .btn-glass{background:rgba(248,243,236,.14);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(248,243,236,.22)}
+  .btn-glass:hover{background:rgba(248,243,236,.24)}
 
-  /* janela (Mac e iPad) */
-  .window{background:var(--white);border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line);position:relative}
-  .win-bar{display:flex;align-items:center;gap:8px;height:46px;padding:0 18px;background:var(--sand);border-bottom:1px solid var(--line);border-radius:21px 21px 0 0}
-  .win-bar i{width:13px;height:13px;border-radius:50%;background:var(--caramel)}
-  .win-bar i:nth-child(2){background:#f3a9cb}
-  .win-bar i:nth-child(3){background:var(--brown)}
-  .win-bar b{margin:0 auto;padding-right:55px;font-weight:600;font-size:.92rem}
+  /* títulos das seções */
+  .section-head{max-width:760px;margin-bottom:clamp(34px,4.5vw,56px)}
+  .eyebrow{display:block;color:var(--caramel-dark);font-weight:600;font-size:1.02rem;letter-spacing:-.01em;margin-bottom:.7rem}
+  .section-head h2,.h-display{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+  .section-head p{color:var(--muted);margin-top:1.1rem;font-size:1.15rem;max-width:34em}
+  .grifo{font-style:italic;font-weight:500;color:var(--caramel-dark)}
+  .dark .eyebrow,.dark .grifo{color:var(--latte)}
+  .dark .section-head p{color:rgba(248,243,236,.78)}
 
-  /* cartão do app Notas: usado no topo de cada seção */
-  .section-head,.note{background:var(--white);border-radius:22px;box-shadow:var(--shadow-soft);border:1px solid var(--line);padding:20px 28px 28px;position:relative}
-  .section-head{width:fit-content;max-width:min(760px,100%);min-width:min(460px,100%);margin-bottom:34px}
-  .note-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
-  .eyebrow{display:inline-flex;align-items:center;gap:.4rem;color:var(--caramel-dark);font-weight:600;font-size:1rem}
-  .eyebrow::before{content:"";width:10px;height:10px;border-left:2.6px solid;border-bottom:2.6px solid;rotate:45deg;margin-left:4px}
-  .dots{width:30px;height:30px;border-radius:50%;border:1.6px solid var(--caramel);display:flex;align-items:center;justify-content:center;gap:3px;flex-shrink:0}
-  .dots i{width:4px;height:4px;border-radius:50%;background:var(--caramel)}
-  .section-head h2,.h-display{font-size:clamp(2.2rem,5vw,3.7rem);font-weight:800;letter-spacing:-.05em;line-height:1}
-  .section-head p{color:var(--muted);margin-top:.9rem;font-size:1.08rem;max-width:560px}
-  .hl-grad,.hl-pink{font-style:italic;font-weight:500;color:var(--caramel-dark)}
+  /* moldura de iPad */
+  .ipad{position:relative;padding:14px;background:var(--bezel);border-radius:46px;box-shadow:0 0 0 2px #6f5647,0 0 0 3px #2a1a13,var(--shadow)}
+  .ipad-screen{position:relative;border-radius:33px;overflow:hidden}
+  .status{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:.88rem;font-variant-numeric:tabular-nums}
+  .status span{display:flex;align-items:center;gap:7px}
+  .status svg{height:13px;width:auto}
 
   /* moldura de iPhone */
-  .phone{display:block;position:relative;padding:9px;background:#1e1411;border-radius:40px;box-shadow:0 0 0 1.5px #7d675b,var(--shadow)}
-  .phone::before{content:"";position:absolute;z-index:3;top:8px;left:50%;width:44%;height:20px;margin-left:-22%;background:#1e1411;border-radius:0 0 14px 14px}
-  .phone::after{content:"";position:absolute;right:-4px;top:26%;width:3px;height:15%;background:#4a3830;border-radius:0 3px 3px 0}
-  .phone .ph{aspect-ratio:9/17.5;border-radius:31px}
+  .phone{display:block;position:relative;padding:8px;background:var(--bezel);border-radius:42px;box-shadow:0 0 0 1.5px #8a6f5e,0 0 0 3px #2a1a13,var(--shadow)}
+  .phone::before{content:"";position:absolute;z-index:3;top:17px;left:50%;width:30%;height:20px;margin-left:-15%;background:#000;border-radius:20px}
+  .phone::after{content:"";position:absolute;right:-5px;top:27%;width:3px;height:13%;background:#6f5647;border-radius:0 3px 3px 0}
+  .phone .ph{aspect-ratio:9/18;border-radius:34px}
   .ph{position:relative;overflow:hidden;display:flex;align-items:flex-end;background:linear-gradient(160deg,var(--caramel),var(--brown))}
-  .ph-lime{background:linear-gradient(160deg,var(--pink),var(--caramel))}
-  .ph-mix{background:linear-gradient(160deg,var(--caramel),var(--pink))}
+  .ph-lime{background:linear-gradient(160deg,var(--latte),var(--caramel))}
+  .ph-mix{background:linear-gradient(160deg,var(--mocha),var(--espresso))}
   .ph-caption{position:relative;z-index:1;margin:14px;padding:.3rem .8rem;border-radius:999px;background:var(--cream);color:var(--brown);font-size:.78rem;font-weight:600}
-  .cover-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .cover-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+  button:hover .cover-media{scale:1.03}
   /* A miniatura do YouTube para Shorts vem deitada com faixas pretas dos lados; o corte deixa só o vídeo. */
   .cover-media.yt-short{transform:scale(1.03)}
   .play{
-    position:absolute;z-index:2;left:50%;bottom:20px;width:60px;height:60px;margin-left:-30px;border-radius:50%;
-    display:grid;place-items:center;background:rgba(59,40,32,.78);color:#fff;transition:scale .25s, background .25s;
+    position:absolute;z-index:2;left:50%;bottom:20px;width:54px;height:54px;margin-left:-27px;border-radius:50%;
+    display:grid;place-items:center;background:rgba(42,26,19,.55);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:scale .25s, background .25s;
   }
-  .play svg{width:28px;height:28px;margin-left:3px}
-  button:hover .play{scale:1.1;background:var(--brown)}
+  .play svg{width:24px;height:24px;margin-left:2px}
+  button:hover .play{scale:1.08;background:rgba(42,26,19,.8)}
 
   /* ============ MENU FIXO ============ */
   .site-header{position:fixed;top:0;left:0;right:0;z-index:60;padding-top:12px}
   .nav{
-    height:54px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 8px 0 22px;border-radius:999px;
-    background:rgba(255,253,251,.9);border:1px solid var(--line);box-shadow:var(--shadow-soft);
-    -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+    height:54px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 6px 0 22px;border-radius:999px;
+    background:rgba(255,253,250,.93);border:1px solid var(--line);box-shadow:var(--shadow-soft);
+    -webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
   }
-  .logo{font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:-.04em;white-space:nowrap}
+  .logo{font-weight:700;font-size:1.25rem;text-decoration:none;letter-spacing:-.04em;white-space:nowrap}
   .logo em{font-weight:500}
   .nav-menu ul{display:flex;gap:2px;align-items:center}
-  .nav-menu a{display:block;padding:.5rem .85rem;border-radius:999px;text-decoration:none;font-size:.97rem;font-weight:500;transition:background .2s}
+  .nav-menu a{display:block;padding:.5rem .9rem;border-radius:999px;text-decoration:none;font-size:.97rem;font-weight:500;color:var(--brown);transition:background .2s}
   .nav-menu a:hover{background:var(--sand)}
-  .nav-menu a.nav-cta{background:var(--pink);font-weight:700;margin-left:6px}
-  .nav-menu a.nav-cta:hover{background:#f6bcd7}
-  .menu-toggle{display:none;width:44px;height:44px;margin-right:-3px;border-radius:50%;cursor:pointer;background:var(--pink);border:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
-  .menu-toggle span{display:block;width:18px;height:2px;background:var(--brown);border-radius:2px;transition:transform .3s, opacity .3s}
+  .nav-menu a.nav-cta{background:var(--brown);color:var(--cream);font-weight:600;margin-left:6px;padding:.56rem 1.2rem}
+  .nav-menu a.nav-cta:hover{background:var(--mocha)}
+  .menu-toggle{display:none;width:44px;height:44px;margin-right:-1px;border-radius:50%;cursor:pointer;background:var(--brown);border:0;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+  .menu-toggle span{display:block;width:18px;height:2px;background:var(--cream);border-radius:2px;transition:transform .3s, opacity .3s}
   .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
   .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-  /* ============ CAPA ============ */
-  .hero{padding:calc(var(--header-h) + 18px) 0 30px;overflow-x:clip}
-  .hero-body{position:relative;display:grid;grid-template-columns:290px 1fr 268px;gap:26px;align-items:center;padding:30px 28px 26px}
-  .hero-text{text-align:center;position:relative}
-  .hero-tag{display:inline-block;background:var(--sand);padding:.5rem 1.1rem;border-radius:20px 20px 20px 5px;font-weight:500;font-size:.98rem}
-  .hero h1{font-size:clamp(3.6rem,7.6vw,6.1rem);font-weight:800;letter-spacing:-.06em;line-height:.95;margin:1.1rem 0 1.2rem;white-space:nowrap}
-  .hero h1 .last{font-style:italic;font-weight:500;color:inherit}
-  .hero-lead{color:var(--muted);font-size:1.08rem;max-width:450px;margin-inline:auto}
-  .hero-lead strong{display:block;color:var(--brown);font-style:italic;font-weight:700;margin-bottom:.35rem}
-  .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:1.6rem}
+  /* ============ CAPA: tela de iPad ============ */
+  .hero{padding:calc(var(--header-h) + 14px) 0 0;overflow-x:clip}
+  .hero .ipad-screen{color:var(--cream);background:radial-gradient(90% 90% at 12% 0%,#7a543f 0%,transparent 62%),radial-gradient(80% 80% at 100% 100%,#5d3f30 0%,transparent 60%),#2f1e16}
+  .hero .status{padding:15px 30px 0}
+  .hero-body{display:grid;grid-template-columns:minmax(0,1fr) 246px 246px;gap:20px;align-items:center;padding:22px 34px 24px 46px}
+  .hero-tag{display:block;font-weight:500;font-size:1.1rem;color:var(--latte)}
+  .hero h1{font-size:clamp(4.6rem,10.2vw,8.2rem);font-weight:700;letter-spacing:-.055em;line-height:.86;margin:1rem 0 1.7rem -.04em}
+  .hero h1 .last{display:block;font-style:italic;font-weight:500}
+  .hero-lead{color:rgba(248,243,236,.84);font-size:1.1rem;max-width:27em}
+  .hero-lead strong{display:block;color:var(--cream);font-weight:600;margin-bottom:.4rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.8rem}
 
-  /* fotos espalhadas na mesa, com nome de arquivo */
-  .desk{position:relative;height:430px}
-  .desk figure{position:absolute;margin:0}
-  .desk img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid #fff;border-radius:4px;box-shadow:var(--shadow-soft)}
-  .desk figcaption{font-size:.78rem;color:var(--muted);text-align:center;margin-top:3px}
-  .desk .f1{width:146px;left:0;top:70px;z-index:2}
-  .desk .f1 img{aspect-ratio:3/4}
-  .desk .f2{width:130px;left:122px;top:0;z-index:1}
-  .desk .f3{width:82px;right:0;top:118px;z-index:3;rotate:3deg}
-  .desk .f4{width:134px;right:6px;top:216px;z-index:2}
-  .desk .f4::after{content:"";position:absolute;left:4px;right:4px;top:4px;height:126px;background:linear-gradient(90deg,transparent 33%,#fff 33% 34%,transparent 34% 66%,#fff 66% 67%,transparent 67%),linear-gradient(transparent 33%,#fff 33% 34%,transparent 34% 66%,#fff 66% 67%,transparent 67%);opacity:.85}
-  .desk .f2 figcaption{text-align:left;padding-left:30px}
-  .desk .f5{width:84px;left:34px;top:318px;z-index:3;rotate:-3deg}
+  /* fotos da capa, como widgets do app Fotos */
+  .widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .widgets img,.airdrop-fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px}
+  .widgets .grande{grid-column:1 / -1;border-radius:28px}
 
   /* AirDrop */
-  .airdrop{background:var(--sand);border-radius:24px;overflow:hidden;text-align:center;box-shadow:var(--shadow)}
-  .airdrop-top{padding:18px 16px 14px}
-  .airdrop-top b{display:block;font-size:1.1rem;font-weight:600}
-  .airdrop-top p{font-size:.92rem;color:var(--muted);line-height:1.35;margin-top:2px;min-height:2.5em;display:grid;place-items:center}
-  .airdrop img{width:100%;aspect-ratio:1;object-fit:cover}
+  .airdrop{background:rgba(250,245,239,.95);color:var(--brown);border-radius:28px;overflow:hidden;text-align:center}
+  .airdrop-top{padding:13px 14px 11px}
+  .airdrop-top b{display:block;font-size:1.04rem;font-weight:600;line-height:1.3}
+  .airdrop-top p{font-size:.86rem;color:var(--muted);line-height:1.3;min-height:2.6em;display:grid;place-items:center}
+  .airdrop img{width:100%;aspect-ratio:246/288;object-fit:cover}
   .airdrop-btns{display:grid;grid-template-columns:1fr 1fr}
-  .airdrop-btns > *{min-height:50px;display:grid;place-items:center;background:none;border:0;font:500 1.02rem/1 var(--font);color:var(--caramel-dark);text-decoration:none;cursor:pointer}
+  .airdrop-btns > *{min-height:48px;display:grid;place-items:center;background:none;border:0;font:500 1rem/1 var(--font);color:var(--caramel-dark);text-decoration:none;cursor:pointer}
   .airdrop-btns > * + *{border-left:1px solid var(--line);font-weight:700}
-  .airdrop-btns > *:hover{background:rgba(249,206,226,.6)}
+  .airdrop-btns > *:hover{background:var(--sand)}
   .airdrop.treme{animation:treme .4s}
   @keyframes treme{25%{translate:-7px}50%{translate:6px}75%{translate:-4px}}
-  .side-fotos{position:relative;height:106px;margin-top:-4px;z-index:2}
-  .side-fotos img{position:absolute;width:88px;height:88px;object-fit:cover;border:4px solid #fff;border-radius:4px;box-shadow:var(--shadow-soft)}
-  .side-fotos img:nth-child(1){left:4px;top:8px;rotate:-5deg}
-  .side-fotos img:nth-child(2){left:88px;top:20px;rotate:3deg;z-index:1}
-  .side-fotos img:nth-child(3){right:4px;top:2px;rotate:6deg}
+  .airdrop-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  .airdrop-fotos img{border-radius:18px}
 
-  /* dock com pastas */
-  .dock{display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,4vw,52px);background:var(--sand);border-top:1px solid var(--line);border-radius:0 0 21px 21px;padding:12px 84px 14px;position:relative}
-  .dock-hint{text-align:center;font-weight:700;font-size:.98rem;padding-bottom:12px}
-  .folder-link{display:grid;justify-items:center;gap:5px;text-decoration:none;font-weight:700;font-size:.88rem;transition:translate .2s}
-  .folder-link:hover{translate:0 -5px}
-  .folder-link span{border-bottom:1.5px solid}
-  .folder-ico{position:relative;width:62px;height:42px;margin-top:7px;border-radius:4px 7px 7px 7px;background:linear-gradient(#fbdcea,#f6bcd7);box-shadow:0 2px 5px rgba(59,40,32,.2)}
-  .folder-ico::before{content:"";position:absolute;left:0;top:-6px;width:27px;height:9px;border-radius:5px 7px 0 0;background:#f2aecd}
-  .folder-link:nth-child(even) .folder-ico{background:linear-gradient(#c69d7f,#a67b5b)}
-  .folder-link:nth-child(even) .folder-ico::before{background:#946a4b}
-  .send{position:absolute;right:22px;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;background:var(--brown);color:var(--cream);display:grid;place-items:center}
-  .send:hover{background:#523a2f}
-  .send svg{width:22px;height:22px}
+  /* dock do iPad */
+  .dock{display:flex;justify-content:center;gap:clamp(4px,1.4vw,16px);width:fit-content;max-width:calc(100% - 24px);margin:0 auto 18px;padding:12px 18px 9px;border-radius:30px;background:rgba(248,243,236,.15);box-shadow:inset 0 0 0 1px rgba(248,243,236,.12)}
+  .dock a{display:grid;justify-items:center;gap:5px;min-width:74px;text-decoration:none;font-weight:500;font-size:.82rem;transition:translate .25s cubic-bezier(.2,.7,.2,1)}
+  .dock a:hover{translate:0 -5px}
+  .dock .app-ico{width:50px;height:50px;border-radius:13px;color:var(--brown);background:linear-gradient(165deg,#f6ebdf,#d6bba1)}
+  .dock .app-ico svg{width:25px;height:25px}
 
-  /* widgets com números */
-  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
-  .hero-stats li{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:18px 22px;box-shadow:var(--shadow-soft)}
-  .hero-stats li:nth-child(2){background:var(--pink)}
-  .hero-stats li:nth-child(3){background:var(--brown);color:var(--cream)}
-  .hero-stats strong{display:block;font-weight:800;font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:-.05em;line-height:1.05}
-  .hero-stats span{display:block;font-style:italic;font-size:.95rem;line-height:1.3;margin-top:.15rem}
+  /* números da capa */
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(34px,4vw,52px)}
+  .hero-stats li{padding:2px 28px;border-left:1px solid var(--line)}
+  .hero-stats li:first-child{border-left:0;padding-left:4px}
+  .hero-stats strong{display:block;font-weight:700;font-size:clamp(1.7rem,4vw,3.1rem);letter-spacing:-.045em;line-height:1.05;white-space:nowrap}
+  .hero-stats span{display:block;color:var(--muted);line-height:1.3;margin-top:.25rem}
 
   /* faixa de marcas */
-  .brands{margin-top:20px;background:var(--white);border:1px solid var(--line);border-radius:999px;overflow:hidden;padding:13px 0;box-shadow:var(--shadow-soft)}
-  .brands-track{display:flex;width:max-content;animation:marquee 52s linear infinite}
+  .brands{margin-top:clamp(34px,4vw,52px);border-block:1px solid var(--line);overflow:hidden;padding:20px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .brands-track{display:flex;width:max-content;animation:marquee 60s linear infinite}
   .brands-track ul{display:flex;align-items:center}
-  .brands-track li{display:flex;align-items:center;height:44px;padding-right:clamp(38px,5vw,60px);white-space:nowrap;font-weight:700}
-  .brands-track img{width:auto;max-width:none;flex-shrink:0}
+  .brands-track li{display:flex;align-items:center;height:44px;padding-right:clamp(44px,6vw,76px);white-space:nowrap;font-weight:700}
+  /* todas as logos no mesmo marrom, para a faixa ficar uniforme */
+  .brands-track img{width:auto;max-width:none;flex-shrink:0;filter:brightness(0) invert(17%) sepia(22%) saturate(1050%) hue-rotate(336deg);opacity:.82}
+  .brands-track img.bloco{filter:grayscale(1) sepia(.55) saturate(1.5) brightness(.62) contrast(1.9);opacity:.85;mix-blend-mode:multiply}
   .brands:hover .brands-track{animation-play-state:paused}
   @keyframes marquee{to{transform:translateX(-50%)}}
 
   /* ============ SOBRE ============ */
-  .about-grid{display:grid;grid-template-columns:.92fr 1.08fr;align-items:center}
-  .ipad{position:relative;background:var(--white);border:3px solid #1e1411;border-radius:36px;padding:0 16px;box-shadow:var(--shadow);margin:34px -26px 34px 20px}
-  .ipad-top{text-align:center;padding:16px 0 12px;line-height:1.15}
-  .ipad-top b{display:block;font-size:1.35rem;font-weight:500}
-  .ipad-top small{font-size:.74rem;color:var(--muted)}
-  .about-photo{width:100%;aspect-ratio:1;object-fit:cover}
-  .ipad-foot{display:grid;place-items:center;padding:12px 0}
-  .cam-dot{width:48px;height:48px;border-radius:50%;background:var(--caramel);color:#fff;display:grid;place-items:center}
-  .cam-dot svg{width:24px;height:24px}
-  .bubble{position:absolute;z-index:3;background:#eadfd5;padding:.55rem 1.05rem;border-radius:20px 20px 20px 5px;font-size:.98rem;box-shadow:var(--shadow-soft);white-space:nowrap}
-  .bubble.b1{left:-18px;top:-18px}
-  .bubble.b2{left:-30px;bottom:92px;background:var(--pink)}
-  .ipad .stk.k1{right:46px;top:14px}
-  .about-text{z-index:2;padding:22px 34px 34px}
-  .about-text p{margin-top:1rem}
-  .about-text > p{color:var(--muted)}
-  .about-text p strong{color:var(--brown);font-style:italic}
-  .promises{margin-top:1.4rem;border-top:1px solid var(--line)}
-  .promises li{display:flex;align-items:center;gap:12px;padding:.8rem 0;border-bottom:1px solid var(--line);font-weight:600}
-  .promises .icon{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--caramel);color:#fff;flex-shrink:0}
-  .promises .icon svg{width:14px;height:14px}
-  .about-text .signature{font-style:italic;font-weight:700;font-size:2rem;letter-spacing:-.045em;color:var(--caramel-dark);line-height:1.05;margin-top:1.5rem}
-  .signature small{display:block;font-style:normal;font-weight:500;font-size:.95rem;letter-spacing:0;color:var(--muted)}
-  .about-text .stk{right:22px;bottom:18px;font-size:2.4rem}
+  .about-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
+  .about-photo{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .aviso{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:13px;padding:13px 15px;border-radius:22px;background:rgba(250,245,239,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);line-height:1.3;font-size:.98rem}
+  .aviso .app-ico{width:42px;height:42px;border-radius:11px}
+  .aviso .app-ico svg{width:22px;height:22px}
+  .aviso b{display:block;font-weight:600}
+  .about-text > p{color:var(--muted);margin-top:1.2rem;font-size:1.1rem;max-width:36em}
+  .about-text > p strong{color:var(--brown);font-weight:600}
+  .promises{margin-top:1.9rem;background:var(--white);border-radius:22px;padding:4px 20px;box-shadow:var(--shadow-soft)}
+  .promises li{display:flex;align-items:center;gap:13px;padding:.95rem 0;font-weight:500}
+  .promises li + li{border-top:1px solid var(--line)}
+  .promises svg{width:20px;height:20px;color:var(--caramel);flex-shrink:0}
+  .about-text .signature{font-style:italic;font-weight:600;font-size:1.8rem;letter-spacing:-.04em;color:var(--brown);line-height:1.1;margin-top:1.7rem}
+  .signature small{display:block;font-style:normal;font-weight:400;font-size:1rem;letter-spacing:0;color:var(--muted)}
 
   /* ============ DESTAQUES ============ */
-  .hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:start}
-  .hl-card{display:block;width:100%;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;border-radius:40px}
-  .hl-card .phone{width:min(270px,84%);margin-inline:auto}
-  .badge{position:absolute;z-index:2;top:32px;left:12px;background:rgba(255,253,251,.92);color:var(--brown);padding:.2rem .7rem;border-radius:999px;font-size:.76rem;font-weight:700}
-  .hl-body{display:block;position:relative;z-index:4;margin-top:-30px}
-  .hl-msg{display:block;width:fit-content;margin:0 0 10px auto;background:var(--pink);padding:.5rem 1.1rem .6rem;border-radius:22px 22px 5px 22px;box-shadow:var(--shadow-soft);line-height:1.2}
-  .hl-metric{font-weight:800;font-size:1.7rem;letter-spacing:-.05em;margin-right:.25rem}
-  .hl-metric-label{font-style:italic;font-size:.96rem}
-  .hl-note{display:block;position:relative;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 22px 20px;box-shadow:var(--shadow-soft)}
-  .hl-note .stk{left:-8px;top:-16px;font-size:1.7rem}
-  .hl-nicho{display:inline-block;padding:.22rem .75rem;border-radius:999px;background:var(--sand);font-size:.8rem;font-weight:600}
-  .hl-title{display:block;font-weight:800;font-size:1.3rem;line-height:1.15;letter-spacing:-.03em;margin-top:.6rem}
-  .hl-ctx{display:block;color:var(--muted);margin-top:.35rem;font-size:1rem;line-height:1.45}
-  .hl-link{display:inline-block;margin-top:.75rem;font-weight:700;color:var(--caramel-dark);font-size:.98rem}
+  .hl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,310px));justify-content:space-between;gap:32px;align-items:start}
+  .hl-card{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:42px}
+  .badge{position:absolute;z-index:2;top:46px;left:14px;background:rgba(42,26,19,.6);color:var(--cream);padding:.22rem .75rem;border-radius:999px;font-size:.78rem;font-weight:600}
+  .hl-body{display:block;margin-top:26px}
+  .hl-metric{display:block;font-weight:700;font-size:clamp(2.4rem,4vw,3.2rem);letter-spacing:-.05em;line-height:1}
+  .hl-metric-label{display:block;color:var(--latte);margin-top:.2rem}
+  .hl-title{display:block;font-weight:600;font-size:1.25rem;line-height:1.2;letter-spacing:-.02em;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--line-dark)}
+  .hl-nicho{display:block;color:var(--latte);font-size:.98rem}
+  .hl-ctx{display:block;color:rgba(248,243,236,.78);margin-top:.6rem;line-height:1.5}
+  .hl-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-weight:600;color:var(--cream)}
+  .hl-link svg{width:18px;height:18px;transition:translate .2s}
+  .hl-card:hover .hl-link svg{translate:4px 0}
 
   /* ============ TRABALHOS ============ */
-  .filters{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;padding:5px;margin-bottom:24px;border-radius:26px;background:#eadfd5;box-shadow:var(--shadow-soft)}
-  .chip{display:inline-flex;align-items:center;text-decoration:none;min-height:42px;padding:.5rem 1.1rem;border-radius:999px;border:0;background:none;cursor:pointer;font:500 .98rem/1 var(--font);transition:background .2s}
-  .chip:hover{background:rgba(255,253,251,.55)}
+  #trabalhos .section-head{margin-bottom:28px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:44px;padding:.5rem 1.15rem .5rem .95rem;border-radius:999px;background:var(--sand);font:500 1rem/1 var(--font);transition:background .2s,color .2s}
+  .chip svg{width:20px;height:20px;color:var(--caramel-dark);transition:color .2s}
+  .chip:hover{background:var(--brown);color:var(--cream)}
+  .chip:hover svg{color:var(--latte)}
   /* uma página para cada nicho, com todos os vídeos à mostra */
-  .nicho{padding-top:clamp(64px,8vw,104px);scroll-margin-top:-10px}
-  .nicho .section-head{max-width:100%;min-width:min(340px,100%);margin-bottom:30px;padding:16px 24px 20px}
-  .nicho h3{font-size:clamp(1.75rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.055em;line-height:1}
-  .nicho .section-head p{margin-top:.5rem;font-size:1rem}
-  a.eyebrow{text-decoration:none;min-height:32px}
-  a.eyebrow:hover{text-decoration:underline;text-underline-offset:4px}
-  .works-grid{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:34px 22px}
-  .work{width:222px}
-  .work-play{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:40px}
+  .nicho{padding-top:clamp(68px,8vw,112px);scroll-margin-top:-6px}
+  .nicho-head{display:flex;align-items:center;gap:16px;padding-bottom:20px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+  .nicho-head h3{font-size:clamp(1.55rem,3vw,2.2rem);font-weight:700;letter-spacing:-.04em;line-height:1.08}
+  .nicho-head p{color:var(--muted);font-size:1rem;line-height:1.3;margin-top:.25rem}
+  .voltar{margin-left:auto;display:inline-flex;align-items:center;gap:.3rem;min-height:44px;white-space:nowrap;color:var(--caramel-dark);font-weight:600;text-decoration:none}
+  .voltar svg{width:18px;height:18px}
+  .voltar:hover{text-decoration:underline;text-underline-offset:4px}
+  .works-grid{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:38px 25px}
+  .work{width:220px}
+  .work-play{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:42px}
   /* prévia sem som ao passar o mouse. O iframe é mais alto que a moldura para o título do YouTube
      ficar fora da área visível, e é montado 3 vezes maior e encolhido: a imagem sai mais nítida e
      o botão de pausa que o YouTube mostra nos primeiros segundos fica pequeno. */
-  .previa{position:absolute;z-index:1;top:50%;left:50%;width:330%;height:calc(300% + 480px);border:0;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.3334);transition:opacity .35s}
+  .previa{position:absolute;z-index:1;top:50%;left:50%;width:340%;height:calc(300% + 480px);border:0;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.3334);transition:opacity .35s}
   video.previa{width:100%;height:100%;object-fit:cover;transform:translate(-50%,-50%)}
   .work-play .play{z-index:2;transition:opacity .3s,scale .2s,background .2s}
   .tocando .previa{opacity:1}
   .tocando .play{opacity:0}
-  .work-info{margin-top:12px;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:12px 14px 13px;box-shadow:var(--shadow-soft);text-align:center}
-  .work h4{margin:0;font-size:1.08rem;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+  .work h4{margin:16px 0 0;font-size:1.08rem;font-weight:600;letter-spacing:-.02em;line-height:1.2;text-align:center}
+
+  /* nicho com 1 ou 2 vídeos: título de um lado, celulares maiores do outro */
+  @media (min-width:921px){
+    .curto .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:40px;align-items:start}
+    .curto .container::before{content:"";grid-column:1 / -1;border-top:1px solid var(--line)}
+    .curto .nicho-head{display:block;padding:0;margin:0;border:0}
+    .curto .nicho-head .app-ico{margin-bottom:20px}
+    .curto .voltar{margin:14px 0 0}
+    .curto .works-grid{gap:32px}
+    .curto .work{width:270px}
+  }
 
   /* Fototeca */
-  .fototeca{margin-top:clamp(64px,8vw,104px);padding:26px 26px 22px}
-  .fototeca h3{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800;letter-spacing:-.05em;margin-bottom:18px}
-  .foto-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .fototeca{margin-top:clamp(72px,8vw,112px)}
+  .foto-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border-radius:28px;overflow:hidden}
   .foto-grid img{width:100%;aspect-ratio:1;object-fit:cover}
-  .tabbar{display:flex;width:fit-content;margin:20px auto 0;padding:5px;border-radius:999px;background:var(--white);box-shadow:var(--shadow-soft);border:1px solid var(--line)}
-  .tabbar > *{display:grid;justify-items:center;gap:2px;min-width:104px;padding:8px 16px;border-radius:999px;font-size:.8rem;font-weight:600;text-decoration:none}
-  .tabbar svg{width:24px;height:24px}
-  .tabbar [aria-current]{background:var(--pink)}
-  .tabbar a:hover{background:var(--sand)}
 
-  /* ============ SERVIÇOS (widgets) ============ */
-  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .service{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:24px 24px 26px;box-shadow:var(--shadow-soft)}
-  .app-ico{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;font-size:1.9rem;line-height:1;background:linear-gradient(160deg,#fde4ef,#f6bcd7);box-shadow:inset 0 0 0 1px rgba(59,40,32,.08)}
-  .service:nth-child(3n+2) .app-ico{background:linear-gradient(160deg,#cda689,#a67b5b)}
-  .service:nth-child(3n) .app-ico{background:linear-gradient(160deg,#5f4437,#3b2820)}
-  .service h3{font-size:1.35rem;font-weight:800;margin-top:1rem}
-  .service p{color:var(--muted);margin-top:.5rem;font-size:1.02rem}
+  /* ============ SERVIÇOS (lista no estilo Ajustes) ============ */
+  #servicos{background:var(--sand)}
+  .services-grid{display:grid;grid-template-columns:1fr 1fr;background:var(--white);border-radius:34px;padding:12px 38px;box-shadow:var(--shadow-soft);column-gap:56px}
+  .service{display:flex;gap:20px;padding:30px 0}
+  .service:nth-child(n+3){border-top:1px solid var(--line)}
+  .service h3{font-size:1.28rem;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+  .service p{color:var(--muted);margin-top:.4rem}
 
   /* ============ NÚMEROS ============ */
-  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .metric{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:26px 24px;box-shadow:var(--shadow-soft)}
-  .metric:nth-child(2){background:var(--pink)}
-  .metric:nth-child(3){background:var(--brown);color:var(--cream)}
-  .metric:nth-child(4){background:#eadfd5}
-  .metric-value{font-weight:800;font-size:clamp(2.3rem,4.4vw,3.5rem);line-height:1;letter-spacing:-.06em;white-space:nowrap}
-  .metric-label{font-style:italic;margin-top:.6rem;line-height:1.35}
-  .sub-head{width:fit-content;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:.75rem 1.5rem .8rem;box-shadow:var(--shadow-soft);font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:800;margin:52px 0 20px}
+  .metrics{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:34px 28px;border-top:1px solid var(--line);padding-top:34px}
+  .metric-value{font-weight:700;font-size:clamp(3rem,6.6vw,5.4rem);line-height:.95;letter-spacing:-.055em;white-space:nowrap}
+  .metric-label{color:var(--muted);margin-top:.7rem;line-height:1.35;max-width:12em}
+  .sub-head{font-size:clamp(1.55rem,3vw,2.2rem);font-weight:700;letter-spacing:-.04em;margin:72px 0 26px}
   /* resultados: notificações da tela bloqueada */
   .results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .result{background:rgba(255,253,251,.96);border:1px solid var(--line);border-radius:24px;padding:20px 22px 22px;box-shadow:var(--shadow-soft)}
-  .result-brand{display:flex;align-items:center;gap:10px;font-weight:700}
-  .result-brand::before{content:"";width:30px;height:30px;border-radius:8px;background:linear-gradient(160deg,#fde4ef,#f3a9cb)}
-  .result-num{font-weight:800;font-size:2.1rem;line-height:1;letter-spacing:-.05em;margin-top:.9rem}
+  .result{background:var(--white);border-radius:26px;padding:22px 24px 24px;box-shadow:var(--shadow-soft)}
+  .result-brand{font-weight:600;color:var(--caramel-dark)}
+  .result-num{font-weight:700;font-size:2.4rem;line-height:1;letter-spacing:-.05em;margin-top:.8rem}
   .result-label{font-weight:600;margin-top:.45rem;line-height:1.35}
   .result-desc{color:var(--muted);font-size:1rem;margin-top:.35rem}
   /* depoimentos: conversa no app de mensagens */
-  .testimonials{display:grid;gap:22px;padding:28px clamp(16px,4vw,44px) 34px}
-  .testimonial{margin:0;max-width:min(600px,92%)}
-  .testimonial blockquote{margin:0;background:#eee4da;padding:.95rem 1.25rem 1.05rem;border-radius:24px 24px 24px 6px}
-  .testimonial figcaption{display:flex;align-items:center;gap:10px;margin-top:8px;line-height:1.25;font-size:.95rem}
+  .testimonials{display:grid;gap:24px}
+  .testimonial{margin:0;max-width:min(620px,92%)}
+  .testimonial blockquote{margin:0;background:var(--sand);padding:1rem 1.35rem 1.1rem;border-radius:26px 26px 26px 7px}
+  .testimonial figcaption{display:flex;align-items:center;gap:10px;margin-top:10px;line-height:1.25;font-size:.95rem}
   .testimonial:nth-child(even){justify-self:end}
-  .testimonial:nth-child(even) blockquote{background:var(--pink);border-radius:24px 24px 6px 24px}
+  .testimonial:nth-child(even) blockquote{background:var(--brown);color:var(--cream);border-radius:26px 26px 7px 26px}
   .testimonial:nth-child(even) figcaption{flex-direction:row-reverse;text-align:right}
-  .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-weight:700;font-size:.85rem;color:var(--cream);background:var(--brown)}
+  .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-weight:600;font-size:.85rem;color:var(--cream);background:var(--mocha)}
   .testimonial figcaption strong{display:block}
-  .testimonial figcaption span span{color:var(--muted);font-style:italic}
+  .testimonial figcaption span span{color:var(--muted)}
 
   /* ============ CONTATO (Mail) ============ */
-  .contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;padding:34px 34px 38px;align-items:start}
-  .contact-intro > p{color:var(--muted);margin-top:1rem;max-width:460px}
-  .contact-intro .h-display{margin-top:.7rem}
-  .contact-links{margin-top:1.6rem;border-top:1px solid var(--line)}
-  .contact-link{display:flex;align-items:center;gap:15px;padding:13px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
-  .contact-link:hover{background:var(--pink-soft)}
-  .ci{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;flex-shrink:0;background:var(--pink)}
-  .ci svg{width:25px;height:25px}
-  .ci-mail{background:var(--brown);color:var(--cream)}
-  .ci-ig{background:var(--caramel);color:#fff}
-  .cl-text strong{display:block;letter-spacing:-.02em;line-height:1.25}
-  .cl-text span{display:block;color:var(--muted);text-decoration:underline;text-underline-offset:3px;word-break:break-word}
-  .form-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-  .compose-bar{background:var(--pink);padding:.85rem 1.3rem;font-weight:700}
-  .compose-to{padding:.85rem 1.3rem;border-bottom:1px solid var(--line);word-break:break-word}
-  .compose-to span{color:var(--muted);margin-right:.4rem}
-  .field label{font-weight:600;font-size:.95rem}
-  .form-card .field{display:flex;align-items:center;gap:10px;padding:0 1.3rem;border-bottom:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(36px,6vw,88px);align-items:center}
+  .contact-intro > p{color:rgba(248,243,236,.8);margin-top:1.2rem;font-size:1.13rem;max-width:30em}
+  .contact-links{margin-top:2rem;border-top:1px solid var(--line-dark)}
+  .contact-link{display:flex;align-items:center;gap:16px;padding:15px 0;text-decoration:none;border-bottom:1px solid var(--line-dark)}
+  .contact-link .app-ico{width:46px;height:46px;border-radius:12px;color:var(--brown);background:linear-gradient(165deg,#f6ebdf,#d6bba1)}
+  .contact-link .app-ico svg{width:24px;height:24px}
+  .cl-text{min-width:0}
+  .cl-text strong{display:block;font-weight:600;line-height:1.25}
+  .cl-text span{display:block;color:var(--latte);word-break:break-word}
+  .contact-link:hover .cl-text span{text-decoration:underline;text-underline-offset:3px}
+  .form-card{background:var(--white);color:var(--brown);border-radius:30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);overflow:hidden}
+  .compose-bar{padding:1.1rem 1.5rem;font-weight:600;text-align:center;border-bottom:1px solid var(--line)}
+  .compose-to{padding:.95rem 1.5rem;border-bottom:1px solid var(--line);word-break:break-word}
+  .compose-to span{color:var(--muted);margin-right:.5rem}
+  .field label{font-weight:500;font-size:1rem}
+  .form-card .field{display:flex;align-items:center;gap:10px;padding:0 1.5rem;border-bottom:1px solid var(--line)}
   .form-card .field label{flex-shrink:0;color:var(--muted)}
-  .form-card .field.msg{display:block;padding-top:.85rem}
-  .field input,.field textarea{width:100%;padding:.9rem .4rem;border:0;background:none;color:var(--brown);font:400 1rem/1.5 var(--font);border-radius:8px}
-  .field textarea{min-height:130px;resize:vertical;padding-inline:0;display:block}
-  .field input::placeholder,.field textarea::placeholder{color:rgba(59,40,32,.62)}
+  .form-card .field.msg{display:block;padding-top:.95rem}
+  .field input,.field textarea{width:100%;padding:.95rem .4rem;border:0;background:none;color:var(--brown);font:400 1rem/1.5 var(--font);border-radius:8px}
+  .field textarea{min-height:140px;resize:vertical;padding-inline:0;display:block}
+  .field input::placeholder,.field textarea::placeholder{color:#7d685b}
   .field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--caramel);outline-offset:-2px}
-  .form-card .btn{margin:1.1rem 1.3rem 1.3rem}
-  .form-success{text-align:center;padding:34px 24px}
-  .big-check{width:70px;height:70px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--pink)}
+  .form-card .btn{margin:1.2rem 1.5rem 1.5rem}
+  .form-success{text-align:center;padding:44px 28px}
+  .big-check{width:70px;height:70px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--sand)}
   .big-check svg{width:32px;height:32px}
-  .form-success h3{font-size:1.7rem;font-weight:800}
+  .form-success h3{font-size:1.7rem;font-weight:700}
   .form-success p{color:var(--muted);margin-top:.6rem}
 
-  /* ============ RODAPÉ (dock do iPad) ============ */
-  .site-footer{padding:10px 0 18px}
-  .footer-inner{background:rgba(255,253,251,.95);border:1px solid var(--line);border-radius:32px;padding:20px 26px 14px;box-shadow:var(--shadow-soft)}
+  /* ============ RODAPÉ ============ */
+  .site-footer{padding:0 0 14px}
+  .footer-inner{border-top:1px solid var(--line-dark);padding-top:26px}
   .footer-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-  .site-footer .logo{font-size:clamp(1.8rem,5vw,2.8rem)}
-  .footer-socials{display:flex;gap:12px}
-  .footer-socials a{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--caramel);color:#fff;transition:translate .2s}
-  .footer-socials a:nth-child(2){background:var(--pink);color:var(--brown)}
-  .footer-socials a:nth-child(3){background:var(--brown);color:var(--cream)}
-  .footer-socials a:hover{translate:0 -5px}
-  .footer-socials svg{width:25px;height:25px}
-  .footer-copy{color:var(--muted);font-size:.92rem;margin-top:14px}
-  .home-bar{width:140px;height:5px;border-radius:5px;background:var(--brown);margin:16px auto 0}
+  .site-footer .logo{font-size:1.7rem}
+  .footer-socials{display:flex;gap:10px}
+  .footer-socials a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(248,243,236,.12);transition:background .2s}
+  .footer-socials a:hover{background:rgba(248,243,236,.24)}
+  .footer-socials svg{width:22px;height:22px}
+  .footer-copy{color:rgba(248,243,236,.72);font-size:.95rem;margin-top:14px}
+  .home-bar{width:140px;height:5px;border-radius:5px;background:var(--cream);margin:26px auto 0}
 
   /* ============ CARD DE CAPTURA ============ */
   .modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px}
   .modal[hidden]{display:none}
-  .modal-backdrop{position:absolute;inset:0;background:rgba(40,27,21,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  .modal-card{position:relative;width:min(420px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:26px 26px 26px;border-radius:30px;background:var(--white);box-shadow:0 30px 80px rgba(0,0,0,.4);animation:modalIn .35s ease both}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(42,26,19,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .modal-card{position:relative;width:min(430px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:30px;border-radius:34px;background:var(--white);box-shadow:0 30px 80px rgba(0,0,0,.4);animation:modalIn .35s ease both}
   @keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
-  .modal-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;cursor:pointer;background:var(--sand);border:0;display:grid;place-items:center;z-index:2}
+  .modal-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;cursor:pointer;background:var(--sand);border:0;display:grid;place-items:center;z-index:2}
   .modal-close svg{width:17px;height:17px}
-  .modal-card h2{font-size:1.9rem;font-weight:800;letter-spacing:-.045em;margin-top:1.1rem}
-  #lead-desc{color:var(--muted);margin:.7rem 0 1.2rem}
+  .modal-card .eyebrow{line-height:24px}
+  .modal-card h2{font-size:1.9rem;font-weight:700;letter-spacing:-.04em;margin-top:1.3rem}
+  #lead-desc{color:var(--muted);margin:.7rem 0 1.3rem}
   .modal-card .field{margin-bottom:12px}
   .modal-card .field input{background:var(--sand);padding:.85rem 1rem;border-radius:14px;margin-top:5px}
   .modal-card .btn{width:100%;margin-top:6px}
@@ -403,68 +373,68 @@
 
   /* ============ RESPONSIVO ============ */
   @media (max-width:1120px){
-    .hero-body{grid-template-columns:1fr 268px;gap:30px}
-    .hero-text{grid-column:1 / -1;order:-1;padding-top:8px}
-    .desk{width:290px;justify-self:center}
-  }
-  @media (max-width:1020px){
-    .services-grid{grid-template-columns:repeat(2,1fr)}
-    .metrics{grid-template-columns:repeat(2,1fr)}
-    .results{grid-template-columns:1fr}
+    .hero-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:30px 40px 30px;align-items:start}
+    .hero-text{grid-column:1 / -1;padding-bottom:16px}
+    .hero h1 .last{display:inline}
+    .services-grid{padding-inline:28px;column-gap:40px}
   }
   @media (max-width:920px){
     .menu-toggle{display:inline-flex}
-    .nav-menu{display:none;position:absolute;top:74px;left:20px;right:20px;background:var(--white);border:1px solid var(--line);border-radius:26px;padding:10px;box-shadow:var(--shadow);max-height:calc(100vh - 90px);overflow:auto}
+    .nav-menu{display:none;position:absolute;top:74px;left:20px;right:20px;background:var(--white);border:1px solid var(--line);border-radius:28px;padding:10px;box-shadow:var(--shadow);max-height:calc(100vh - 90px);overflow:auto}
     .nav-menu.open{display:block}
     .nav-menu ul{flex-direction:column;align-items:stretch;gap:0}
-    .nav-menu li + li{border-top:1px solid var(--line)}
+    .nav-menu li + li:not(:last-child){border-top:1px solid var(--line)}
     .nav-menu a{padding:.95rem 1rem;font-size:1.1rem;border-radius:14px}
-    .nav-menu a.nav-cta{margin:8px 0 0;text-align:center}
-    .about-grid{grid-template-columns:1fr}
-    .ipad{width:min(440px,100% - 20px);margin:24px auto -30px}
-    .contact-grid{grid-template-columns:1fr;padding:26px 22px}
-    .hl-grid{grid-template-columns:1fr;max-width:380px;margin-inline:auto;gap:46px}
+    .nav-menu a.nav-cta{margin:8px 0 0;padding:.95rem 1rem;border-radius:999px;text-align:center}
+    .about-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
+    .about-grid .ipad{width:min(460px,100%);margin-inline:auto}
+    .hl-grid{grid-template-columns:minmax(0,310px);justify-content:center;gap:68px}
+    .services-grid{grid-template-columns:minmax(0,1fr);padding-block:8px}
+    .service{padding:24px 0}
+    .service:nth-child(n+2){border-top:1px solid var(--line)}
+    .metrics{grid-template-columns:1fr 1fr;justify-content:stretch}
+    .results{grid-template-columns:minmax(0,1fr)}
   }
   @media (max-width:640px){
-    :root{--tile:98px}
-    .container{width:calc(100% - 28px)}
-    .section-head,.about-text{padding:16px 20px 24px}
-    .hero-body{grid-template-columns:1fr;padding:22px 16px 20px;gap:24px;justify-items:center}
-    .hero h1{font-size:clamp(3rem,17vw,4.4rem)}
+    .container{width:calc(100% - 32px)}
+    .ipad{padding:9px;border-radius:44px}
+    .ipad-screen{border-radius:36px}
+    .hero .container{width:calc(100% - 20px)}
+    .hero .hero-stats,.hero .brands{width:calc(100% - 12px);margin-inline:auto}
+    .hero .status{padding:16px 26px 0}
+    .hero-body{grid-template-columns:minmax(0,1fr);padding:34px 18px 22px}
+    .hero-text{padding:0 4px 12px}
+    .hero h1{font-size:clamp(4.4rem,25vw,6.4rem)}
+    .hero h1 .last{display:block}
     .hero-actions .btn{flex:1 1 100%}
-    .airdrop-wrap{width:min(290px,100%)}
-    .dock{padding:12px 8px 14px;gap:6px;justify-content:space-around}
-    .send{display:none}
-    .folder-link{font-size:.8rem}
-    .folder-ico{width:54px;height:37px}
-    .hero-stats{gap:8px}
-    .hero-stats li{padding:14px 12px;border-radius:20px}
-    .hero-stats span{font-size:.82rem}
-    .bubble{font-size:.9rem}
-    .bubble.b1{left:-6px;top:-36px}
-    .ipad{margin-top:40px}
-    .form-card .field{padding-inline:1rem;gap:4px}
-    .field input{font-size:1rem;padding-inline:.3rem}
-    .bubble.b2{left:-8px}
-    .works-grid{gap:24px 12px}
-    .work{width:calc(50% - 6px)}
-    .works-grid.poucos .work:only-child{width:min(240px,72%)}
-    .works-grid .phone{padding:6px;border-radius:28px}
-    .works-grid .phone .ph{border-radius:23px}
-    .works-grid .phone::before{top:5px;height:13px;border-radius:0 0 10px 10px}
-    .works-grid .play{width:48px;height:48px;margin-left:-24px;bottom:14px}
-    .work-info{padding:10px 8px 11px}
-    .work h4{font-size:.98rem}
-    .filters{border-radius:24px}
-    .chip{padding:.5rem .9rem}
-    .fototeca{padding:20px 12px 18px}
-    .fototeca h3{margin-left:6px}
-    .foto-grid{grid-template-columns:repeat(3,1fr);gap:3px}
+    .airdrop-wrap{order:-1}
+    .hero-text{order:-2}
+    .dock{width:calc(100% - 20px);max-width:none;margin-bottom:10px;padding:11px 6px 8px;gap:0;justify-content:space-around;border-radius:28px}
+    .dock a{min-width:0;font-size:.74rem}
+    .dock .app-ico{width:46px;height:46px}
+    .hero-stats li{padding:0 12px}
+    .hero-stats span{font-size:.9rem}
+    .works-grid{gap:30px 14px}
+    .work{width:calc(50% - 7px)}
+    .curto .work:only-child{width:min(230px,70%)}
+    .works-grid .phone{padding:6px;border-radius:32px}
+    .works-grid .phone .ph{border-radius:26px}
+    .works-grid .phone::before{top:12px;height:14px}
+    .works-grid .play{width:46px;height:46px;margin-left:-23px;bottom:14px}
+    .work h4{margin-top:13px;font-size:1rem}
+    .nicho-head{gap:13px;margin-bottom:26px;padding-bottom:16px}
+    .nicho-head .app-ico{width:48px;height:48px;border-radius:12px}
+    .voltar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .voltar{width:44px;justify-content:center;flex-shrink:0;border-radius:50%;background:var(--sand)}
+    .foto-grid{grid-template-columns:repeat(3,1fr);gap:4px;border-radius:22px}
     .foto-grid img:last-child{display:none}
-    .services-grid{grid-template-columns:1fr;gap:14px}
-    .metrics{gap:10px}
-    .metric{padding:20px 16px;border-radius:24px}
-    .metric-value{font-size:clamp(1.9rem,9.6vw,2.6rem)}
+    .services-grid{padding:4px 20px;border-radius:28px}
+    .service{gap:15px}
+    .service .app-ico{width:48px;height:48px;border-radius:12px}
+    .service .app-ico svg{width:24px;height:24px}
+    .form-card .field{padding-inline:1.2rem;gap:4px}
+    .compose-to{padding-inline:1.2rem}
+    .form-card .btn{display:flex;width:calc(100% - 2.4rem);margin-inline:1.2rem}
     .video-modal{padding:72px 12px 16px}
     .video-frame.vertical{width:min(94vw, calc(76vh * 9 / 16))}
     .video-frame.social{width:94vw;height:min(76vh, 720px)}
@@ -476,7 +446,7 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;transition-delay:0s !important}
     .js .reveal{opacity:1;transform:none}
-    .brands{border-radius:24px}
+    .brands{-webkit-mask-image:none;mask-image:none}
     .brands-track{animation:none;width:100%;justify-content:center}
     .brands-track ul{flex-wrap:wrap;justify-content:center;row-gap:10px}
     .brands-track ul[aria-hidden="true"]{display:none}
@@ -484,6 +454,37 @@
 </style>
 </head>
 <body>
+<!-- Desenhos dos ícones usados no site -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.200 4.100 1 5.800L12 16.900l-5.200 2.700 1-5.800L3.600 9.700l5.800-.8z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12.500" height="12" rx="3"/><path d="M15.500 11l5.500-3v8l-5.500-3z"/></symbol>
+    <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/></symbol>
+    <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-10"/></symbol>
+    <symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.500 7.500L12 13l8.500-5.500"/></symbol>
+    <symbol id="i-celular" viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.800"/><path d="M11 5.300h2"/></symbol>
+    <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3.200c3.500 4.200 5.800 7.200 5.800 10.600a5.800 5.800 0 0 1-11.600 0C6.200 10.400 8.500 7.400 12 3.200z"/><path d="M9.300 14.200a2.800 2.800 0 0 0 2.400 2.700"/></symbol>
+    <symbol id="i-batom" viewBox="0 0 24 24"><path d="M9.500 11V6.800L14.500 3.500V11"/><path d="M8 11h8v4H8zM7 15h10v6H7z"/></symbol>
+    <symbol id="i-pente" viewBox="0 0 24 24"><path d="M4 6.500A1.500 1.500 0 0 1 5.500 5h13A1.500 1.500 0 0 1 20 6.500V11H4zM5 11v8M8.500 11v8M12 11v8M15.500 11v8M19 11v8"/></symbol>
+    <symbol id="i-bolsa" viewBox="0 0 24 24"><path d="M5.200 9h13.600l1.200 11H4z"/><path d="M8.500 11.500V7.500a3.500 3.500 0 0 1 7 0v4"/></symbol>
+    <symbol id="i-brilho" viewBox="0 0 24 24"><path d="M11 4l1.800 5.200L18 11l-5.200 1.800L11 18l-1.800-5.200L4 11l5.200-1.800zM18.500 15.500v4M16.500 17.500h4"/></symbol>
+    <symbol id="i-cabide" viewBox="0 0 24 24"><path d="M9.800 6.500A2.200 2.200 0 1 1 12 8.800V11L3.500 17a1 1 0 0 0 .6 1.800h15.800a1 1 0 0 0 .6-1.800L12 11"/></symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-5.500h-5V20H4z"/></symbol>
+    <symbol id="i-peso" viewBox="0 0 24 24"><path d="M6.500 6.500v11M3.500 9v6M17.500 6.500v11M20.500 9v6M6.500 12h11"/></symbol>
+    <symbol id="i-pata" viewBox="0 0 24 24"><path d="M12 12c2.500 0 4.800 2.700 4.800 5 0 3-2.800 2.400-4.800 2.400s-4.800.6-4.800-2.400c0-2.300 2.300-5 4.800-5zM5 11.500v-1M9.300 7.500v-1.500M14.700 7.500v-1.500M19 11.500v-1"/></symbol>
+    <symbol id="i-notebook" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="2"/><path d="M2.500 19h19"/></symbol>
+    <symbol id="i-tesoura" viewBox="0 0 24 24"><circle cx="6" cy="6.500" r="2.700"/><circle cx="6" cy="17.500" r="2.700"/><path d="M8.300 8L20 17M8.300 16L20 7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.600-2.500h6.800L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.200" r="3.400"/></symbol>
+    <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M12 3l8 4.200v9.600L12 21l-8-4.200V7.200zM4 7.200l8 4.300 8-4.300M12 11.500V21"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M20.500 3.500L3.500 10l6.800 3.200 3.200 7.300zM10.300 13.200l4.200-4"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-certo" viewBox="0 0 24 24"><path d="M5 12.500l4.700 4.700L19.500 7"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-subir" viewBox="0 0 24 24"><path d="M6 14.500l6-6 6 6"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.700-4.600A8.500 8.500 0 1 1 8 19.600z"/><path d="M9 9.500c.3 2 2.200 4.200 4.600 4.800l1.200-1.200 1.800.8c-.2 1.200-1.100 1.900-2.300 1.900-3.400 0-6.400-3-6.400-6.400 0-1.200.7-2.100 1.900-2.300l.8 1.800z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r="1" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- ================= MENU FIXO ================= -->
@@ -508,58 +509,59 @@
 
 <main id="conteudo">
 
-  <!-- ================= 1. CAPA (janela com colagem, AirDrop e pastas) ================= -->
+  <!-- ================= 1. CAPA (tela de iPad com widgets de foto, AirDrop e dock) ================= -->
   <section class="hero" id="inicio" aria-labelledby="titulo-capa">
     <div class="container">
-      <div class="window">
-        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="hero-body">
+      <div class="ipad">
+        <div class="ipad-screen">
+          <div class="status" aria-hidden="true"><span>9:41</span><span>
+            <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M1.500 5a12 12 0 0 1 17 0M4.800 8.400a7.300 7.300 0 0 1 10.400 0"/><circle cx="10" cy="12" r="1" fill="currentColor" stroke-width="1"/></svg>
+            <svg viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.400"><rect x="1" y="1" width="23" height="12" rx="3.800" opacity=".6"/><rect x="3" y="3" width="19" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M26 5v4" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg>
+          </span></div>
 
-          <!-- Fotos da colagem: para trocar, mude o nome do arquivo em src (pasta midia) -->
-          <div class="desk reveal d1">
-            <span class="stk" style="left:48px;top:18px" aria-hidden="true">🤎</span>
-            <figure class="f1"><img src="midia/capa-oculos.jpg" alt="Laís de óculos escuros segurando uma taça" width="146" height="194"><figcaption aria-hidden="true">Lais.DE.jpg</figcaption></figure>
-            <figure class="f2"><img src="midia/capa-relogio.jpg" alt="Laís com relógio dourado, em preto e branco" width="130" height="130"><figcaption aria-hidden="true">Lais.SG.jpg</figcaption></figure>
-            <figure class="f3"><img src="midia/capa-creme.jpg" alt="Laís aplicando um creme no rosto" width="82" height="82"></figure>
-            <figure class="f4"><img src="midia/capa-cabelo.jpg" alt="Laís com um produto para cabelo apoiado no ombro" width="134" height="134"></figure>
-            <figure class="f5"><img src="midia/capa-gatinho.jpg" alt="Laís mostrando um aplicativo no celular ao lado de um gatinho" width="84" height="84"></figure>
-          </div>
+          <div class="hero-body">
+            <div class="hero-text">
+              <span class="hero-tag">Criadora UGC em Aracaju</span>
+              <h1 id="titulo-capa">Laís <span class="last">Costa</span></h1>
+              <p class="hero-lead"><strong>Sou criadora UGC especialista em criatividade com intenção!</strong> Crio vídeos e fotos que fazem as pessoas pararem de rolar, confiarem na sua marca e comprarem.</p>
+              <div class="hero-actions">
+                <a href="#contato" class="btn btn-light">Falar comigo <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+                <a href="#trabalhos" class="btn btn-glass">Ver os trabalhos</a>
+              </div>
+            </div>
 
-          <div class="hero-text">
-            <span class="stk" style="left:2%;top:-14px" aria-hidden="true">📸</span>
-            <span class="stk" style="right:3%;top:-8px" aria-hidden="true">🎬</span>
-            <span class="hero-tag reveal">Criadora UGC em Aracaju</span>
-            <h1 id="titulo-capa" class="reveal d1">Laís <span class="last">Costa</span></h1>
-            <p class="hero-lead reveal d2"><strong>Sou criadora UGC especialista em criatividade com intenção!</strong> Crio vídeos e fotos que fazem as pessoas pararem de rolar, confiarem na sua marca e comprarem.</p>
-            <div class="hero-actions reveal d3">
-              <a href="#contato" class="btn btn-lime">Falar comigo
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <a href="#trabalhos" class="btn btn-ghost">Ver os trabalhos</a>
+            <!-- Fotos da capa: para trocar, mude o nome do arquivo em src (pasta midia) -->
+            <div class="widgets">
+              <img class="grande" src="midia/capa-oculos.jpg" alt="Laís de óculos escuros segurando uma taça" width="246" height="246">
+              <img src="midia/capa-relogio.jpg" alt="Laís com relógio dourado, em preto e branco" width="117" height="117">
+              <img src="midia/capa-creme.jpg" alt="Laís aplicando um creme no rosto" width="117" height="117">
+              <img src="midia/capa-cabelo.jpg" alt="Laís com um produto para cabelo apoiado no ombro" width="117" height="117">
+              <img src="midia/capa-gatinho.jpg" alt="Laís mostrando um aplicativo no celular ao lado de um gatinho" width="117" height="117">
+            </div>
+
+            <div class="airdrop-wrap">
+              <div class="airdrop" id="airdrop">
+                <div class="airdrop-top"><b>AirDrop</b><p id="airdrop-msg" aria-live="polite">Laís quer compartilhar uma foto</p></div>
+                <!-- FOTO DA CAPA: troque o arquivo midia/foto-capa-hd.jpg por uma foto quadrada sua em alta qualidade -->
+                <img src="midia/foto-capa-hd.jpg" alt="Laís Costa segurando um produto de skincare" width="246" height="246">
+                <div class="airdrop-btns"><button type="button" id="airdrop-nao">Recusar</button><a href="#contato">Aceitar</a></div>
+              </div>
+              <div class="airdrop-fotos">
+                <img src="midia/capa-sandalia.jpg" alt="Laís mostrando um par de sandálias Azaleia" width="74" height="74">
+                <img src="midia/capa-suplemento.jpg" alt="Laís segurando um pote de suplemento" width="74" height="74">
+                <img src="midia/capa-donut.jpg" alt="Laís sorrindo com um gloss em formato de donut" width="74" height="74">
+              </div>
             </div>
           </div>
 
-          <div class="airdrop-wrap reveal d2">
-            <div class="airdrop" id="airdrop">
-              <div class="airdrop-top"><b>AirDrop</b><p id="airdrop-msg" aria-live="polite">Laís quer compartilhar uma foto</p></div>
-              <!-- FOTO DA CAPA: troque o arquivo midia/foto-capa-hd.jpg por uma foto quadrada sua em alta qualidade -->
-              <img src="midia/foto-capa-hd.jpg" alt="Laís Costa segurando um produto de skincare" width="268" height="268">
-              <div class="airdrop-btns"><button type="button" id="airdrop-nao">Recusar</button><a href="#contato">Aceitar</a></div>
-            </div>
-            <div class="side-fotos" aria-hidden="true">
-              <img src="midia/capa-sandalia.jpg" alt=""><img src="midia/capa-suplemento.jpg" alt=""><img src="midia/capa-donut.jpg" alt="">
-            </div>
-          </div>
+          <nav class="dock" aria-label="Atalhos">
+            <a href="#destaques"><i class="app-ico" aria-hidden="true"><svg class="ico"><use href="#i-estrela"/></svg></i>Destaques</a>
+            <a href="#trabalhos"><i class="app-ico" aria-hidden="true"><svg class="ico"><use href="#i-video"/></svg></i>Trabalhos</a>
+            <a href="#servicos"><i class="app-ico" aria-hidden="true"><svg class="ico"><use href="#i-lista"/></svg></i>Serviços</a>
+            <a href="#numeros"><i class="app-ico" aria-hidden="true"><svg class="ico"><use href="#i-grafico"/></svg></i>Números</a>
+            <a href="#contato"><i class="app-ico" aria-hidden="true"><svg class="ico"><use href="#i-email"/></svg></i>Contato</a>
+          </nav>
         </div>
-
-        <p class="dock-hint" aria-hidden="true">clique aqui ⬇️</p>
-        <nav class="dock" aria-label="Pastas">
-          <a class="folder-link" href="#destaques"><i class="folder-ico" aria-hidden="true"></i><span>Destaques</span></a>
-          <a class="folder-link" href="#trabalhos"><i class="folder-ico" aria-hidden="true"></i><span>Trabalhos</span></a>
-          <a class="folder-link" href="#servicos"><i class="folder-ico" aria-hidden="true"></i><span>Serviços</span></a>
-          <a class="folder-link" href="#contato"><i class="folder-ico" aria-hidden="true"></i><span>Contato</span></a>
-          <a class="send" href="#sobre" aria-label="Continuar para a próxima parte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-        </nav>
       </div>
 
       <!-- Números da capa: edite aqui se mudarem -->
@@ -570,50 +572,46 @@
         <li><strong>+72 mil</strong><span>views somadas nos destaques</span></li>
       </ul>
 
-      <!-- Faixa de marcas: os nomes vêm do array MARCAS no script -->
-      <div class="brands" aria-label="Marcas com quem já trabalhei">
+      <!-- Faixa de marcas: as logos vêm do array MARCAS no script -->
+      <div class="brands" role="group" aria-label="Marcas com quem já trabalhei">
         <div class="brands-track" id="brands-track"></div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 2. SOBRE MIM (iPad e app Notas) ================= -->
+  <!-- ================= 2. SOBRE MIM ================= -->
   <section class="section" id="sobre" aria-labelledby="titulo-sobre">
     <div class="container about-grid">
       <div class="ipad reveal">
-        <span class="bubble b1" aria-hidden="true">apaixonada por <strong>criatividade</strong></span>
-        <span class="stk k1" aria-hidden="true">🌸</span>
-        <div class="ipad-top" aria-hidden="true"><b>Hoje</b><small>12:00</small></div>
-        <!-- FOTO DO SOBRE: troque o arquivo midia/foto-sobre-nova.jpg por uma foto quadrada sua em alta qualidade -->
-        <img class="about-photo" src="midia/foto-sobre-nova.jpg" alt="Laís Costa de cabelo loiro ondulado e blusa preta" width="480" height="480" loading="lazy">
-        <div class="ipad-foot" aria-hidden="true"><span class="cam-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4Z"/><circle cx="12" cy="13.2" r="3.4"/></svg></span></div>
-        <span class="bubble b2" aria-hidden="true">foco em <em>conexão</em></span>
+        <div class="ipad-screen">
+          <!-- FOTO DO SOBRE: troque o arquivo midia/foto-sobre-ipad.jpg por uma foto sua em pé (proporção 4 por 5) -->
+          <img class="about-photo" src="midia/foto-sobre-ipad.jpg" alt="Laís Costa de cabelo loiro ondulado e roupa preta" width="810" height="1012" loading="lazy">
+          <div class="aviso" aria-hidden="true"><i class="app-ico"><svg class="ico"><use href="#i-camera"/></svg></i><span><b>Apaixonada por criatividade</b>Foco em conexão</span></div>
+        </div>
       </div>
 
-      <div class="about-text note reveal d1">
-        <div class="note-bar"><span class="eyebrow">Sobre mim</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <h2 id="titulo-sobre" class="h-display">Oi, eu sou a <span class="hl-pink">Laís</span>!</h2>
+      <div class="about-text reveal d1">
+        <span class="eyebrow">Sobre mim</span>
+        <h2 id="titulo-sobre" class="h-display">Oi, eu sou a <span class="grifo">Laís</span>!</h2>
         <p>Sou criadora UGC aqui de Aracaju e acredito em <strong>criatividade com intenção</strong>: cada vídeo nasce de um objetivo claro para a sua marca, seja vender, engajar ou apresentar um lançamento.</p>
         <p>Antes de gravar, eu estudo o seu público e o seu produto, para entregar um conteúdo que soa como conversa de amiga e não como propaganda. Já criei para marcas como <strong>L'Oréal, Pantene, O Boticário e Perplexity</strong>, em nichos que vão do skincare ao tech.</p>
         <ul class="promises">
-          <li><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Roteiro aprovado por você antes de gravar</li>
-          <li><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Uma rodada de ajuste inclusa</li>
-          <li><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Entrega em até 72 horas úteis</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-certo"/></svg>Roteiro aprovado por você antes de gravar</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-certo"/></svg>Uma rodada de ajuste inclusa</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-certo"/></svg>Entrega em até 72 horas úteis</li>
         </ul>
         <p class="signature"><small>Com carinho,</small>Laís Costa</p>
-        <span class="stk" aria-hidden="true">🌸</span>
       </div>
     </div>
   </section>
 
   <!-- ================= 3. CONTEÚDOS DE DESTAQUE ================= -->
-  <section class="section" id="destaques" aria-labelledby="titulo-destaques">
+  <section class="section dark" id="destaques" aria-labelledby="titulo-destaques">
     <div class="container">
       <div class="section-head reveal">
-        <div class="note-bar"><span class="eyebrow">Conteúdos de destaque</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <h2 id="titulo-destaques">Vídeos que <span class="hl-grad">fizeram barulho</span></h2>
-        <p>Três conteúdos que mostram como eu transformo um produto em história. Toque no card para assistir.</p>
-        <span class="stk" style="right:-14px;bottom:-14px" aria-hidden="true">🎬</span>
+        <span class="eyebrow">Conteúdos de destaque</span>
+        <h2 id="titulo-destaques">Vídeos que <span class="grifo">fizeram barulho</span></h2>
+        <p>Três conteúdos que mostram como eu transformo um produto em história. Toque em um deles para assistir.</p>
       </div>
       <!-- Os 3 destaques vêm do array DESTAQUES no começo do script.
            Lá você troca o link do vídeo (campo "video") e a capa (campo "capa").
@@ -626,10 +624,9 @@
   <section class="section" id="trabalhos" aria-labelledby="titulo-trabalhos">
     <div class="container">
       <div class="section-head reveal">
-        <div class="note-bar"><span class="eyebrow">Trabalhos por nicho</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <h2 id="titulo-trabalhos">Do skincare ao <span class="hl-grad">tech</span></h2>
+        <span class="eyebrow">Trabalhos por nicho</span>
+        <h2 id="titulo-trabalhos">Do skincare ao <span class="grifo">tech</span></h2>
         <p>Escolha um nicho para ver os trabalhos daquele universo.</p>
-        <span class="stk" style="right:-12px;bottom:-14px" aria-hidden="true">💋</span>
       </div>
       <!-- Atalhos e páginas de cada nicho são gerados pelos arrays NICHOS e TRABALHOS no script -->
       <nav class="filters" id="filters" aria-label="Ir para um nicho"></nav>
@@ -640,13 +637,13 @@
 
     <div class="container">
       <!-- Fototeca: as fotos vêm do array FOTOTECA no script -->
-      <div class="window fototeca">
-        <h3>Fototeca</h3>
-        <div class="foto-grid" id="foto-grid"></div>
-        <div class="tabbar">
-          <span aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.5"/><path d="M4 17l5-4 3 2.5 4-4 4.500 4"/></svg>Fototeca</span>
-          <a href="#trabalhos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12v1.800H6zM4.500 6.200h15V8h-15z"/><path d="M5 9.500h14a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7.500a2 2 0 0 1 2-2zm5.300 3v5.500l4.700-2.750z" fill-rule="evenodd"/></svg>Vídeos</a>
+      <div class="fototeca">
+        <div class="nicho-head">
+          <i class="app-ico" aria-hidden="true"><svg class="ico"><use href="#i-camera"/></svg></i>
+          <div><h3>Fototeca</h3><p>Fotos de produto e campanha</p></div>
+          <a class="voltar" href="#trabalhos"><svg class="ico" aria-hidden="true"><use href="#i-subir"/></svg><span>Todos os nichos</span></a>
         </div>
+        <div class="foto-grid" id="foto-grid"></div>
       </div>
     </div>
   </section>
@@ -655,10 +652,9 @@
   <section class="section" id="servicos" aria-labelledby="titulo-servicos">
     <div class="container">
       <div class="section-head reveal">
-        <div class="note-bar"><span class="eyebrow">Como eu te ajudo</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <h2 id="titulo-servicos">Conteúdo pensado para <span class="hl-grad">vender</span></h2>
+        <span class="eyebrow">Como eu te ajudo</span>
+        <h2 id="titulo-servicos">Conteúdo pensado para <span class="grifo">vender</span></h2>
         <p>Escolha um formato ou monte um pacote do jeito que a sua marca precisa.</p>
-        <span class="stk" style="right:-12px;bottom:-14px" aria-hidden="true">✨</span>
       </div>
       <!-- Os serviços vêm do array SERVICOS no script -->
       <ul class="services-grid" id="services-grid"></ul>
@@ -669,44 +665,44 @@
   <section class="section" id="numeros" aria-labelledby="titulo-numeros">
     <div class="container">
       <div class="section-head reveal">
-        <div class="note-bar"><span class="eyebrow">Números e depoimentos</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <h2 id="titulo-numeros">Resultados que <span class="hl-grad">falam por mim</span></h2>
-        <span class="stk" style="right:-12px;bottom:-14px" aria-hidden="true">🍒</span>
+        <span class="eyebrow" id="rotulo-numeros">Números e depoimentos</span>
+        <h2 id="titulo-numeros">Resultados que <span class="grifo">falam por mim</span></h2>
       </div>
-      <!-- Métricas, resultados e depoimentos vêm dos arrays METRICAS, RESULTADOS e DEPOIMENTOS no script -->
+      <!-- Métricas, resultados e depoimentos vêm dos arrays METRICAS, RESULTADOS e DEPOIMENTOS no script.
+           Resultados e depoimentos só aparecem no site quando os textos de exemplo forem trocados pelos reais. -->
       <ul class="metrics" id="metrics"></ul>
 
-      <h3 class="sub-head">Resultados de campanha</h3>
-      <ul class="results" id="results"></ul>
+      <div id="bloco-resultados">
+        <h3 class="sub-head">Resultados de campanha</h3>
+        <ul class="results" id="results"></ul>
+      </div>
 
-      <div class="window" style="margin-top:52px">
-        <div class="win-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><b role="heading" aria-level="3">O que dizem as marcas</b></div>
+      <div id="bloco-depoimentos">
+        <h3 class="sub-head">O que dizem as marcas</h3>
         <div class="testimonials" id="testimonials"></div>
       </div>
     </div>
   </section>
 
   <!-- ================= 7. BORA CRIAR JUNTOS (Mail) ================= -->
-  <section class="section" id="contato" aria-labelledby="titulo-contato">
+  <section class="section dark" id="contato" aria-labelledby="titulo-contato">
     <div class="container">
-      <div class="window">
-        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="contact-grid">
           <div class="contact-intro">
             <span class="eyebrow">Contato</span>
-            <h2 id="titulo-contato" class="h-display">Bora criar <span class="hl-grad">juntos?</span></h2>
+            <h2 id="titulo-contato" class="h-display">Bora criar <span class="grifo">juntos?</span></h2>
             <p>Me conta sobre a sua marca e o seu produto. Eu respondo em até um dia útil com uma ideia de roteiro e o orçamento.</p>
             <div class="contact-links">
               <a class="contact-link" href="https://wa.me/5579998160598?text=Oi%20La%C3%ADs!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20UGC." target="_blank" rel="noopener">
-                <span class="ci ci-wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.2 4.2 4.6 4.8l1.2-1.2 1.8.8c-.2 1.2-1.1 1.9-2.3 1.9-3.4 0-6.4-3-6.4-6.4 0-1.2.7-2.1 1.9-2.3l.8 1.8z" fill="currentColor" stroke="none"/></svg></span>
+                <span class="app-ico" aria-hidden="true"><svg class="ico"><use href="#i-whatsapp"/></svg></span>
                 <span class="cl-text"><strong>WhatsApp</strong><span>(79) 99816-0598</span></span>
               </a>
               <a class="contact-link" href="mailto:ugclaiscosta@gmail.com?subject=Parceria%20UGC">
-                <span class="ci ci-mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span>
+                <span class="app-ico" aria-hidden="true"><svg class="ico"><use href="#i-email"/></svg></span>
                 <span class="cl-text"><strong>E-mail</strong><span>ugclaiscosta@gmail.com</span></span>
               </a>
               <a class="contact-link" href="https://www.instagram.com/_laiscossta/" target="_blank" rel="noopener">
-                <span class="ci ci-ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+                <span class="app-ico" aria-hidden="true"><svg class="ico"><use href="#i-instagram"/></svg></span>
                 <span class="cl-text"><strong>Instagram</strong><span>@_laiscossta</span></span>
               </a>
             </div>
@@ -734,7 +730,7 @@
                 <label for="c-msg">Mensagem</label>
                 <textarea id="c-msg" name="mensagem" placeholder="Conta sobre a marca, o produto e o que você precisa" required></textarea>
               </div>
-              <button type="submit" class="btn btn-lime">Enviar mensagem
+              <button type="submit" class="btn btn-main">Enviar mensagem
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
             </form>
@@ -745,13 +741,12 @@
             </div>
           </div>
         </div>
-      </div>
     </div>
   </section>
 </main>
 
 <!-- ================= 8. RODAPÉ ================= -->
-<footer class="site-footer">
+<footer class="site-footer dark">
   <div class="container footer-inner">
     <div class="footer-row">
       <a href="#inicio" class="logo">Laís <em>Costa</em></a>
@@ -806,7 +801,7 @@
           <label for="l-email">Seu e-mail</label>
           <input id="l-email" name="email" type="email" autocomplete="email" placeholder="voce@suamarca.com.br" required>
         </div>
-        <button type="submit" class="btn btn-lime">Quero receber</button>
+        <button type="submit" class="btn btn-main">Quero receber</button>
       </form>
     </div>
     <div class="form-success" id="lead-success" role="status" hidden tabindex="-1">
@@ -842,7 +837,8 @@ const DESTAQUES = [
 
 /* Marcas da faixa da capa.
    nome: lido por leitores de tela (e aparece escrito se a logo não carregar)
-   logo: arquivo na pasta midia | altura: tamanho da logo na faixa, em pontos */
+   logo: arquivo na pasta midia | altura: tamanho da logo na faixa, em pontos
+   bloco: true quando a logo tem letra branca dentro de um fundo colorido (senão a letra some no marrom) */
 const MARCAS = [
   { nome: "L'Oréal Paris",        logo: "midia/logo-loreal-paris.svg",         altura: 32 },
   { nome: "Pantene",              logo: "midia/logo-pantene.svg",              altura: 22 },
@@ -854,7 +850,7 @@ const MARCAS = [
   { nome: "Ricca",                logo: "midia/logo-ricca.png",                altura: 30 },
   { nome: "Quem Disse, Berenice?", logo: "midia/logo-quem-disse-berenice.png", altura: 36 },
   { nome: "O Boticário",          logo: "midia/logo-o-boticario.svg",          altura: 20 },
-  { nome: "CeraVe",               logo: "midia/logo-cerave.svg",               altura: 38 },
+  { nome: "CeraVe",               logo: "midia/logo-cerave.svg",               altura: 38, bloco: true },
   { nome: "Rosa Selvagem",        logo: "midia/logo-rosa-selvagem.png",        altura: 17 },
   { nome: "Litet",                logo: "midia/logo-litet.svg",                altura: 32 }
 ];
@@ -863,17 +859,17 @@ const MARCAS = [
    Cada nicho com vídeo ganha a própria página, nesta ordem. Nicho sem vídeo não aparece:
    quando você colocar um vídeo nele, a página e o atalho surgem sozinhos. */
 const NICHOS = [
-  { id: "aplicativos", emoji: "📱", nome: "Aplicativos" },
-  { id: "skincare",    emoji: "🧴", nome: "Skincare e Autocuidado" },
-  { id: "maquiagem",   emoji: "💄", nome: "Maquiagem" },
-  { id: "cabelo",      emoji: "💇", nome: "Cabelo" },
-  { id: "acessorios",  emoji: "👜", nome: "Moda e Acessórios" },
-  { id: "beleza",      emoji: "✨", nome: "Beleza" },
-  { id: "moda",        emoji: "👗", nome: "Moda" },
-  { id: "casa",        emoji: "🏡", nome: "Casa e decoração" },
-  { id: "fitness",     emoji: "💪", nome: "Fitness" },
-  { id: "pet",         emoji: "🐾", nome: "Pet" },
-  { id: "tech",        emoji: "💻", nome: "Tech" }
+  { id: "aplicativos", icone: "celular", nome: "Aplicativos" },
+  { id: "skincare",    icone: "gota", nome: "Skincare e Autocuidado" },
+  { id: "maquiagem",   icone: "batom", nome: "Maquiagem" },
+  { id: "cabelo",      icone: "pente", nome: "Cabelo" },
+  { id: "acessorios",  icone: "bolsa", nome: "Moda e Acessórios" },
+  { id: "beleza",      icone: "brilho", nome: "Beleza" },
+  { id: "moda",        icone: "cabide", nome: "Moda" },
+  { id: "casa",        icone: "casa", nome: "Casa e decoração" },
+  { id: "fitness",     icone: "peso", nome: "Fitness" },
+  { id: "pet",         icone: "pata", nome: "Pet" },
+  { id: "tech",        icone: "notebook", nome: "Tech" }
 ];
 
 /* Galeria de trabalhos.
@@ -937,12 +933,12 @@ const FOTOTECA = [
 
 /* Serviços da seção "Como eu te ajudo" */
 const SERVICOS = [
-  { icone: "🎬", titulo: "Vídeo UGC", descricao: "Vídeos verticais e naturais que mostram o seu produto do jeito que uma amiga mostraria: com verdade e com intenção." },
-  { icone: "✂️", titulo: "Corte para anúncio", descricao: "Versões com ganchos diferentes e duração pensada para tráfego pago, prontas para testar nos anúncios do Meta e do TikTok." },
-  { icone: "📸", titulo: "Fotos do produto", descricao: "Fotos com estética de vida real para loja virtual, publicação e anúncio, com luz bonita e composição pensada." },
-  { icone: "📦", titulo: "Unboxing", descricao: "A primeira impressão do seu produto em vídeo: embalagem, textura, detalhes e aquela reação genuína." },
-  { icone: "📲", titulo: "Publicação no meu perfil", descricao: "Além de criar, eu publico o conteúdo no @_laiscossta em parceria com a sua marca, levando o produto para novos olhares." },
-  { icone: "🗓️", titulo: "Pacote mensal", descricao: "Conteúdo recorrente com calendário combinado, para a sua marca nunca ficar sem criativo novo para testar e postar." }
+  { icone: "video", titulo: "Vídeo UGC", descricao: "Vídeos verticais e naturais que mostram o seu produto do jeito que uma amiga mostraria: com verdade e com intenção." },
+  { icone: "tesoura", titulo: "Corte para anúncio", descricao: "Versões com ganchos diferentes e duração pensada para tráfego pago, prontas para testar nos anúncios do Meta e do TikTok." },
+  { icone: "camera", titulo: "Fotos do produto", descricao: "Fotos com estética de vida real para loja virtual, publicação e anúncio, com luz bonita e composição pensada." },
+  { icone: "caixa", titulo: "Unboxing", descricao: "A primeira impressão do seu produto em vídeo: embalagem, textura, detalhes e aquela reação genuína." },
+  { icone: "enviar", titulo: "Publicação no meu perfil", descricao: "Além de criar, eu publico o conteúdo no @_laiscossta em parceria com a sua marca, levando o produto para novos olhares." },
+  { icone: "calendario", titulo: "Pacote mensal", descricao: "Conteúdo recorrente com calendário combinado, para a sua marca nunca ficar sem criativo novo para testar e postar." }
 ];
 
 /* Métricas com contador animado.
@@ -1038,6 +1034,10 @@ function protegeCapas(raiz) {
     });
   });
 }
+/* Ícone do conjunto que fica no começo da página (nomes: i-video, i-camera etc.) */
+function icone(nome) {
+  return '<svg class="ico" aria-hidden="true"><use href="#i-' + esc(nome) + '"/></svg>';
+}
 const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 
 /* Conteúdos de destaque: cada cartão é um botão que abre o player */
@@ -1052,13 +1052,12 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
       '<span class="phone"><span class="ph hl-cover ' + c.cls + '" aria-hidden="true">' + c.html +
       '<span class="badge">' + esc(info ? info.nome : 'Vídeo') + '</span>' +
       '<span class="play">' + ICONE_PLAY + '</span></span></span>' +
-      '<span class="hl-body"><span class="hl-msg"><span class="hl-metric">' + esc(d.numero) + '</span>' +
-      '<span class="hl-metric-label">' + esc(d.rotulo) + '</span></span>' +
-      '<span class="hl-note"><span class="stk" aria-hidden="true">📌</span>' +
-      (d.nicho ? '<span class="hl-nicho">' + esc(d.nicho) + '</span>' : '') +
+      '<span class="hl-body"><span class="hl-metric">' + esc(d.numero) + '</span>' +
+      '<span class="hl-metric-label">' + esc(d.rotulo) + '</span>' +
       '<span class="hl-title">' + esc(d.titulo) + '</span>' +
+      (d.nicho ? '<span class="hl-nicho">' + esc(d.nicho) + '</span>' : '') +
       '<span class="hl-ctx">' + esc(d.contexto) + '</span>' +
-      '<span class="hl-link">▶ Assistir aqui</span></span></span></button>';
+      '<span class="hl-link">Assistir aqui ' + icone('seta') + '</span></span></button>';
   }).join('');
   protegeCapas(grid);
 })();
@@ -1066,7 +1065,7 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
 /* Faixa de marcas (lista duplicada para o giro infinito) */
 (function () {
   const track = document.getElementById('brands-track');
-  const itens = MARCAS.map(m => '<li><img src="' + esc(m.logo) + '" alt="' + esc(m.nome) + '" style="height:' + m.altura + 'px"></li>').join('');
+  const itens = MARCAS.map(m => '<li><img src="' + esc(m.logo) + '" alt="' + esc(m.nome) + '"' + (m.bloco ? ' class="bloco"' : '') + ' style="height:' + m.altura + 'px"></li>').join('');
   track.innerHTML = '<ul>' + itens + '</ul><ul aria-hidden="true">' + itens + '</ul>';
 })();
 
@@ -1077,7 +1076,7 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
   const raiz = document.getElementById('nichos');
 
   document.getElementById('filters').innerHTML = comTrabalho.map(n =>
-    '<a class="chip" href="#nicho-' + esc(n.id) + '">' + esc(n.nome) + '</a>'
+    '<a class="chip" href="#nicho-' + esc(n.id) + '">' + icone(n.icone) + esc(n.nome) + '</a>'
   ).join('');
 
   function cartao(t, i) {
@@ -1095,11 +1094,12 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
 
   raiz.innerHTML = comTrabalho.map(n => {
     const lista = TRABALHOS.filter(t => t.nicho === n.id);
-    return '<section class="nicho" id="nicho-' + esc(n.id) + '" aria-labelledby="titulo-nicho-' + esc(n.id) + '"><div class="container">' +
-      '<div class="section-head"><div class="note-bar"><a class="eyebrow" href="#trabalhos">Todos os nichos</a><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>' +
-      '<h3 id="titulo-nicho-' + esc(n.id) + '">' + esc(n.nome) + ' <span aria-hidden="true">' + esc(n.emoji || '') + '</span></h3>' +
+    return '<section class="nicho' + (lista.length < 3 ? ' curto' : '') + '" id="nicho-' + esc(n.id) + '" aria-labelledby="titulo-nicho-' + esc(n.id) + '"><div class="container">' +
+      '<div class="nicho-head"><i class="app-ico" aria-hidden="true">' + icone(n.icone) + '</i>' +
+      '<div><h3 id="titulo-nicho-' + esc(n.id) + '">' + esc(n.nome) + '</h3>' +
       '<p>' + lista.length + (lista.length === 1 ? ' vídeo' : ' vídeos') + '. Toque para assistir.</p></div>' +
-      '<div class="works-grid' + (lista.length < 3 ? ' poucos' : '') + '">' + lista.map(cartao).join('') + '</div>' +
+      '<a class="voltar" href="#trabalhos">' + icone('subir') + '<span>Todos os nichos</span></a></div>' +
+      '<div class="works-grid">' + lista.map(cartao).join('') + '</div>' +
       '</div></section>';
   }).join('');
   protegeCapas(raiz);
@@ -1174,8 +1174,8 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
 
 /* Serviços */
 document.getElementById('services-grid').innerHTML = SERVICOS.map(s =>
-  '<li class="service reveal"><span class="app-ico" aria-hidden="true">' + esc(s.icone || '') + '</span>' +
-  '<h3>' + esc(s.titulo) + '</h3><p>' + esc(s.descricao) + '</p></li>'
+  '<li class="service reveal"><span class="app-ico" aria-hidden="true">' + icone(s.icone) + '</span><div>' +
+  '<h3>' + esc(s.titulo) + '</h3><p>' + esc(s.descricao) + '</p></div></li>'
 ).join('');
 
 /* Métricas */
@@ -1197,6 +1197,16 @@ document.getElementById('testimonials').innerHTML = DEPOIMENTOS.map(d => {
     '<figcaption><span class="avatar" aria-hidden="true">' + esc(iniciais) + '</span><span><strong>' + esc(d.nome) + '</strong><span>' + esc(d.empresa) + '</span></span></figcaption></figure>';
 }).join('');
 
+/* Enquanto houver texto de exemplo ("+00%" ou "Cole aqui"), o bloco fica escondido no site.
+   Troque pelos dados reais nos arrays e ele aparece sozinho. */
+(function () {
+  const semResultados = RESULTADOS.every(r => /00%/.test(r.numero));
+  const semDepoimentos = DEPOIMENTOS.every(d => /^Cole aqui/.test(d.texto));
+  document.getElementById('bloco-resultados').hidden = semResultados;
+  document.getElementById('bloco-depoimentos').hidden = semDepoimentos;
+  if (semDepoimentos) document.getElementById('rotulo-numeros').textContent = 'Números';
+})();
+
 /* Fototeca */
 document.getElementById('foto-grid').innerHTML = FOTOTECA.map(f =>
   '<img src="' + esc(f.foto) + '" alt="' + esc(f.descricao) + '" width="220" height="220" loading="lazy">'
@@ -1205,7 +1215,7 @@ document.getElementById('foto-grid').innerHTML = FOTOTECA.map(f =>
 /* AirDrop da capa: brincadeira no botão Recusar */
 document.getElementById('airdrop-nao').addEventListener('click', () => {
   const cartao = document.getElementById('airdrop');
-  document.getElementById('airdrop-msg').textContent = 'Poxa! Dá uma olhadinha nos vídeos antes 🤎';
+  document.getElementById('airdrop-msg').textContent = 'Poxa! Dá uma olhadinha nos vídeos antes';
   cartao.classList.remove('treme');
   void cartao.offsetWidth;
   cartao.classList.add('treme');
