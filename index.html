@@ -279,17 +279,21 @@
   .result-num{font-weight:700;font-size:2.4rem;line-height:1;letter-spacing:-.05em;margin-top:.8rem}
   .result-label{font-weight:600;margin-top:.45rem;line-height:1.35}
   .result-desc{color:var(--muted);font-size:1rem;margin-top:.35rem}
-  /* depoimentos: conversa no app de mensagens */
-  .testimonials{display:grid;gap:24px}
-  .testimonial{margin:0;max-width:min(620px,92%)}
-  .testimonial blockquote{margin:0;background:var(--sand);padding:1rem 1.35rem 1.1rem;border-radius:26px 26px 26px 7px}
-  .testimonial figcaption{display:flex;align-items:center;gap:10px;margin-top:10px;line-height:1.25;font-size:.95rem}
-  .testimonial:nth-child(even){justify-self:end}
-  .testimonial:nth-child(even) blockquote{background:var(--brown);color:var(--cream);border-radius:26px 26px 7px 26px}
-  .testimonial:nth-child(even) figcaption{flex-direction:row-reverse;text-align:right}
-  .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-weight:600;font-size:.85rem;color:var(--cream);background:var(--mocha)}
-  .testimonial figcaption strong{display:block}
-  .testimonial figcaption span span{color:var(--muted)}
+  /* ============ RESULTADOS QUE FALAM (feedbacks das marcas, no estilo Mensagens) ============ */
+  #feedbacks{background:var(--sand)}
+  .fb-grid{columns:3 290px;column-gap:20px}
+  .fb-grid.poucos{columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;align-items:start}
+  .fb{break-inside:avoid;margin:0 0 20px;padding-bottom:24px;background:var(--white);border-radius:30px;box-shadow:var(--shadow-soft);overflow:hidden}
+  .fb-grid.poucos .fb{margin:0}
+  .fb-topo{display:flex;align-items:center;min-height:78px;padding:18px 26px;border-bottom:1px solid var(--line);font-weight:600;font-size:1.15rem;letter-spacing:-.02em}
+  .fb-topo img{width:auto;max-width:170px;object-fit:contain;filter:brightness(0) invert(17%) sepia(22%) saturate(1050%) hue-rotate(336deg)}
+  .fb-topo img.bloco{filter:grayscale(1) sepia(.55) saturate(1.5) brightness(.62) contrast(1.9);mix-blend-mode:multiply}
+  .fb blockquote{margin:22px 22px 0;padding:1rem 1.25rem 1.1rem;background:var(--sand);border-radius:24px 24px 24px 7px;font-size:1.1rem;line-height:1.5}
+  .fb blockquote p{white-space:pre-line}
+  .fb-print{width:calc(100% - 44px);margin:22px 22px 0;border-radius:20px}
+  .fb figcaption{padding:16px 26px 0;line-height:1.3}
+  .fb figcaption strong{display:block;font-weight:600}
+  .fb figcaption span{color:var(--muted);font-size:.97rem}
 
   /* ============ CONTATO (Mail) ============ */
   .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(36px,6vw,88px);align-items:center}
@@ -501,6 +505,7 @@
         <li><a href="#trabalhos">Trabalhos</a></li>
         <li><a href="#servicos">Serviços</a></li>
         <li><a href="#numeros">Números</a></li>
+        <li><a href="#feedbacks">Feedbacks</a></li>
         <li><a href="#contato" class="nav-cta">Contato</a></li>
       </ul>
     </nav>
@@ -661,15 +666,15 @@
     </div>
   </section>
 
-  <!-- ================= 6. NÚMEROS E DEPOIMENTOS ================= -->
+  <!-- ================= 6. NÚMEROS ================= -->
   <section class="section" id="numeros" aria-labelledby="titulo-numeros">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow" id="rotulo-numeros">Números e depoimentos</span>
+        <span class="eyebrow">Números</span>
         <h2 id="titulo-numeros">Resultados que <span class="grifo">falam por mim</span></h2>
       </div>
-      <!-- Métricas, resultados e depoimentos vêm dos arrays METRICAS, RESULTADOS e DEPOIMENTOS no script.
-           Resultados e depoimentos só aparecem no site quando os textos de exemplo forem trocados pelos reais. -->
+      <!-- Métricas e resultados de campanha vêm dos arrays METRICAS e RESULTADOS no script.
+           Os resultados só aparecem no site quando os textos de exemplo forem trocados pelos reais. -->
       <ul class="metrics" id="metrics"></ul>
 
       <div id="bloco-resultados">
@@ -677,14 +682,24 @@
         <ul class="results" id="results"></ul>
       </div>
 
-      <div id="bloco-depoimentos">
-        <h3 class="sub-head">O que dizem as marcas</h3>
-        <div class="testimonials" id="testimonials"></div>
-      </div>
     </div>
   </section>
 
-  <!-- ================= 7. BORA CRIAR JUNTOS (Mail) ================= -->
+  <!-- ================= 7. RESULTADOS QUE FALAM (feedbacks das marcas) =================
+       Os cartões vêm do array FEEDBACKS no script. Sem feedback cadastrado, a página fica escondida.
+       Para ver o modelo em branco, abra o site com ?previa no fim do endereço. -->
+  <section class="section" id="feedbacks" aria-labelledby="titulo-feedbacks" hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Feedbacks das marcas</span>
+        <h2 id="titulo-feedbacks">Resultados <span class="grifo">que falam</span></h2>
+        <p>O que as marcas contam depois de trabalhar comigo.</p>
+      </div>
+      <div class="fb-grid" id="fb-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 8. BORA CRIAR JUNTOS (Mail) ================= -->
   <section class="section dark" id="contato" aria-labelledby="titulo-contato">
     <div class="container">
         <div class="contact-grid">
@@ -957,12 +972,13 @@ const RESULTADOS = [
   { numero: "+00%", rotulo: "Resultado da campanha (ex.: vendas, cliques ou CTR)", marca: "Marca 03", descricao: "Descreva em uma linha o que foi criado e o resultado real." }
 ];
 
-/* Depoimentos: cole aqui o texto real de cada cliente */
-const DEPOIMENTOS = [
-  { texto: "Cole aqui o depoimento real do Cliente 01, em uma ou duas frases sobre o resultado e a experiência de trabalhar com você.", nome: "Cliente 01", empresa: "Marca 01" },
-  { texto: "Cole aqui o depoimento real do Cliente 02, em uma ou duas frases sobre o resultado e a experiência de trabalhar com você.", nome: "Cliente 02", empresa: "Marca 02" },
-  { texto: "Cole aqui o depoimento real do Cliente 03, em uma ou duas frases sobre o resultado e a experiência de trabalhar com você.", nome: "Cliente 03", empresa: "Marca 03" },
-  { texto: "Cole aqui o depoimento real do Cliente 04, em uma ou duas frases sobre o resultado e a experiência de trabalhar com você.", nome: "Cliente 04", empresa: "Marca 04" }
+/* Feedbacks das marcas (página "Resultados que falam"). Copie um modelo, tire as barras e preencha.
+   marca: nome da marca (se for igual ao nome na lista MARCAS, a logo aparece sozinha)
+   texto: o feedback escrito | print: foto da conversa na pasta midia (use um, outro ou os dois)
+   nome e cargo: quem enviou (opcionais) */
+const FEEDBACKS = [
+  // { marca: "Nome da marca", texto: "Texto do feedback", nome: "Quem enviou", cargo: "Cargo" },
+  // { marca: "Nome da marca", print: "midia/feedback-01.jpg" },
 ];
 
 /* Tempo até o card de captura aparecer (em milissegundos) */
@@ -1190,21 +1206,42 @@ document.getElementById('results').innerHTML = RESULTADOS.map(r =>
   '<p class="result-desc">' + esc(r.descricao) + '</p></li>'
 ).join('');
 
-/* Depoimentos */
-document.getElementById('testimonials').innerHTML = DEPOIMENTOS.map(d => {
-  const iniciais = d.nome.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
-  return '<figure class="testimonial reveal"><blockquote><p>' + esc(d.texto) + '</p></blockquote>' +
-    '<figcaption><span class="avatar" aria-hidden="true">' + esc(iniciais) + '</span><span><strong>' + esc(d.nome) + '</strong><span>' + esc(d.empresa) + '</span></span></figcaption></figure>';
-}).join('');
+/* Resultados que falam: cartões de feedback */
+(function () {
+  const secao = document.getElementById('feedbacks');
+  const previa = !FEEDBACKS.length && new URLSearchParams(location.search).has('previa');
+  const vazio = { marca: 'Logo da marca', texto: 'Aqui entra o feedback que a marca enviou.', nome: 'Nome de quem enviou', cargo: 'Cargo' };
+  const longo = Object.assign({}, vazio, { texto: 'Aqui entra o feedback que a marca enviou. Se o texto for maior, o cartão cresce junto para caber a mensagem inteira, sem cortar nada.' });
+  const lista = previa ? [vazio, longo, vazio, longo, vazio, vazio] : FEEDBACKS;
 
-/* Enquanto houver texto de exemplo ("+00%" ou "Cole aqui"), o bloco fica escondido no site.
+  if (!lista.length) {
+    document.querySelectorAll('a[href="#feedbacks"]').forEach(a => { a.parentElement.hidden = true; });
+    return;
+  }
+  secao.hidden = false;
+  document.getElementById('titulo-numeros').innerHTML = 'Meu trabalho <span class="grifo">em números</span>';
+
+  const grid = document.getElementById('fb-grid');
+  grid.classList.toggle('poucos', lista.length < 4);
+  grid.innerHTML = lista.map(f => {
+    const m = MARCAS.find(x => x.nome === f.marca);
+    const topo = m
+      ? '<img src="' + esc(m.logo) + '" alt="' + esc(m.nome) + '"' + (m.bloco ? ' class="bloco"' : '') + ' style="height:' + m.altura + 'px">'
+      : esc(f.marca);
+    const quem = (f.nome ? "<strong>" + esc(f.nome) + "</strong>" : "") + (f.cargo ? "<span>" + esc(f.cargo) + "</span>" : "");
+    return '<figure class="fb reveal"><div class="fb-topo">' + topo + '</div>' +
+      (f.texto ? '<blockquote><p>' + esc(f.texto) + '</p></blockquote>' : '') +
+      (f.print ? '<img class="fb-print" src="' + esc(f.print) + '" alt="Print do feedback enviado por ' + esc(f.marca) + '" loading="lazy">' : '') +
+      (quem ? '<figcaption>' + quem + '</figcaption>' : '') + '</figure>';
+  }).join('');
+  if (previa) window.addEventListener('load', () => secao.scrollIntoView());
+})();
+
+/* Enquanto houver texto de exemplo ("+00%"), o bloco fica escondido no site.
    Troque pelos dados reais nos arrays e ele aparece sozinho. */
 (function () {
   const semResultados = RESULTADOS.every(r => /00%/.test(r.numero));
-  const semDepoimentos = DEPOIMENTOS.every(d => /^Cole aqui/.test(d.texto));
   document.getElementById('bloco-resultados').hidden = semResultados;
-  document.getElementById('bloco-depoimentos').hidden = semDepoimentos;
-  if (semDepoimentos) document.getElementById('rotulo-numeros').textContent = 'Números';
 })();
 
 /* Fototeca */
