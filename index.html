@@ -10,6 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Fonte: a Helvetica Now Display é paga e não existe no Google Fonts.
      O site usa a Helvetica Now Display se ela estiver instalada no aparelho; se não, usa a Inter Tight. -->
+<!-- Ligação com o painel: carrega em segundo plano, sem atrasar a página -->
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script defer src="js/banco.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 <style>
   /* ============ PALETA E BASE ============
@@ -327,6 +330,8 @@
   .field input::placeholder,.field textarea::placeholder{color:#7d685b}
   .field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--caramel);outline-offset:-2px}
   .form-card .btn{margin:1.2rem 1.5rem 1.5rem}
+  .form-card .btn[disabled]{opacity:.6;cursor:default}
+  .form-erro{margin:1.2rem 1.5rem 0;padding:.8rem 1rem;border-radius:14px;background:var(--sand);line-height:1.4}
   .form-success{text-align:center;padding:44px 28px}
   .big-check{width:70px;height:70px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--sand)}
   .big-check svg{width:32px;height:32px}
@@ -741,16 +746,19 @@
               <p class="compose-to"><span>Para</span>ugclaiscosta@gmail.com</p>
               <div class="field">
                 <label for="c-nome">Seu nome</label>
-                <input id="c-nome" name="nome" type="text" autocomplete="name" placeholder="Como posso te chamar?" required>
+                <input id="c-nome" name="nome" type="text" maxlength="120" autocomplete="name" placeholder="Como posso te chamar?" required>
               </div>
               <div class="field">
                 <label for="c-email">Seu e-mail</label>
-                <input id="c-email" name="email" type="email" autocomplete="email" placeholder="voce@suamarca.com.br" required>
+                <input id="c-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="voce@suamarca.com.br" required>
               </div>
               <div class="field msg">
                 <label for="c-msg">Mensagem</label>
-                <textarea id="c-msg" name="mensagem" placeholder="Conta sobre a marca, o produto e o que você precisa" required></textarea>
+                <textarea id="c-msg" name="mensagem" maxlength="2000" placeholder="Conta sobre a marca, o produto e o que você precisa" required></textarea>
               </div>
+              <!-- Armadilha para robô: pessoa não vê este campo -->
+              <input class="so-leitor" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="form-erro" id="contact-erro" role="alert" hidden>Não consegui enviar agora. Tente de novo ou me chame no <a href="https://wa.me/5579998160598" target="_blank" rel="noopener">WhatsApp</a>.</p>
               <button type="submit" class="btn btn-main">Enviar mensagem
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
@@ -1107,14 +1115,15 @@ function icone(nome) {
 const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 
 /* Conteúdos de destaque: cada cartão é um botão que abre o player */
-(function () {
+function montaDestaques(destaques) {
   const grid = document.getElementById('hl-grid');
+  document.getElementById('destaques').hidden = !destaques.length;
   const degrades = ['', 'ph-lime', 'ph-mix'];
-  grid.innerHTML = DESTAQUES.map((d, i) => {
+  grid.innerHTML = destaques.map((d, i) => {
     const info = identificaVideo(d.video);
     const c = capaVideo(info, d.capa, degrades[i % 3], 'capa do vídeo 9:16');
     return '<button type="button" class="hl-card reveal d' + (i % 3 + 1) + '" data-video="' + esc(d.video) + '" data-titulo="' + esc(d.titulo) + '"' +
-      ' aria-label="Assistir aqui: ' + esc(d.titulo) + ', ' + esc(d.numero + ' ' + d.rotulo) + '">' +
+      ' aria-label="Assistir aqui: ' + esc(d.titulo) + ', ' + esc((d.numero + ' ' + d.rotulo).trim()) + '">' +
       '<span class="phone"><span class="ph hl-cover ' + c.cls + '" aria-hidden="true">' + c.html +
       '<span class="badge">' + esc(info ? info.nome : 'Vídeo') + '</span>' +
       '<span class="play">' + ICONE_PLAY + '</span></span></span>' +
@@ -1122,11 +1131,12 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
       '<span class="hl-metric-label">' + esc(d.rotulo) + '</span>' +
       '<span class="hl-title">' + esc(d.titulo) + '</span>' +
       (d.nicho ? '<span class="hl-nicho">' + esc(d.nicho) + '</span>' : '') +
-      '<span class="hl-ctx">' + esc(d.contexto) + '</span>' +
+      (d.contexto ? '<span class="hl-ctx">' + esc(d.contexto) + '</span>' : '') +
       '<span class="hl-link">Assistir aqui ' + icone('seta') + '</span></span></button>';
   }).join('');
   protegeCapas(grid);
-})();
+}
+montaDestaques(DESTAQUES);
 
 /* Faixa de marcas (lista duplicada para o giro infinito) */
 (function () {
@@ -1136,8 +1146,8 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
 })();
 
 /* Trabalhos: uma página por nicho, com todos os vídeos à mostra */
-(function () {
-  const comTrabalho = NICHOS.filter(n => TRABALHOS.some(t => t.nicho === n.id));
+function montaTrabalhos(nichos, trabalhos) {
+  const comTrabalho = nichos.filter(n => trabalhos.some(t => t.nicho === n.id));
   const degrades = ['', 'ph-lime', 'ph-mix'];
   const raiz = document.getElementById('nichos');
 
@@ -1159,7 +1169,7 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
   }
 
   raiz.innerHTML = comTrabalho.map(n => {
-    const lista = TRABALHOS.filter(t => t.nicho === n.id);
+    const lista = trabalhos.filter(t => t.nicho === n.id);
     return '<section class="nicho' + (lista.length < 3 ? ' curto' : '') + '" id="nicho-' + esc(n.id) + '" aria-labelledby="titulo-nicho-' + esc(n.id) + '"><div class="container">' +
       '<div class="nicho-head"><i class="app-ico" aria-hidden="true">' + icone(n.icone) + '</i>' +
       '<div><h3 id="titulo-nicho-' + esc(n.id) + '">' + esc(n.nome) + '</h3>' +
@@ -1169,12 +1179,13 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
       '</div></section>';
   }).join('');
   protegeCapas(raiz);
-})();
+}
+montaTrabalhos(NICHOS, TRABALHOS);
 
 /* Prévia: ao passar o mouse, o vídeo roda sem som dentro do próprio celular.
    Clicar continua abrindo o player grande, com som. No toque (celular e tablet) não há prévia. */
-(function () {
-  if (reduzMovimento) return;
+const ligaPrevia = (function () {
+  if (reduzMovimento) return () => {};
   const raiz = document.getElementById('nichos');
   const ESPERA = 180; /* evita carregar vídeos quando o mouse só está passando pela página */
   let atual = null, midia = null, relogio = 0, sinal = 0, duracao = 0;
@@ -1226,7 +1237,7 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
       }
     }
   });
-  raiz.querySelectorAll('.work-play').forEach(botao => {
+  return () => { para(); raiz.querySelectorAll('.work-play').forEach(botao => {
     botao.addEventListener('pointerenter', e => {
       if (e.pointerType !== 'mouse') return;
       para();
@@ -1235,8 +1246,9 @@ const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v1
     });
     botao.addEventListener('pointerleave', para);
     botao.addEventListener('click', para);
-  });
+  }); };
 })();
+ligaPrevia();
 
 /* Serviços */
 document.getElementById('services-grid').innerHTML = SERVICOS.map(s =>
@@ -1368,11 +1380,26 @@ function animaContador(el) {
   window.addEventListener('resize', () => { if (window.innerWidth > 920) fecha(); });
 })();
 
-/* Formulário de contato */
-document.getElementById('contact-form').addEventListener('submit', function (e) {
+/* Formulário de contato: entra na tabela "marcas" do painel, como Lead.
+   Só diz "enviada" depois que o banco confirma. */
+document.getElementById('contact-form').addEventListener('submit', async function (e) {
   e.preventDefault();
   if (!this.checkValidity()) { this.reportValidity(); return; }
-  const nome = this.nome.value.trim().split(' ')[0];
+  const completo = this.nome.value.trim(), mensagem = this.mensagem.value.trim();
+  if (!completo || !mensagem) { (completo ? this.mensagem : this.nome).value = ''; this.reportValidity(); return; }
+  const nome = completo.split(' ')[0];
+  const botao = this.querySelector('[type=submit]'), falhou = document.getElementById('contact-erro');
+  falhou.hidden = true;
+  if (!this.site.value) {
+    botao.disabled = true;
+    let certo = false;
+    try {
+      const r = await window.banco.from('marcas').insert({ nome: completo, email: this.email.value.trim(), situacao: 'Lead', obs: mensagem });
+      certo = !r.error;
+    } catch (err) { certo = false; }
+    botao.disabled = false;
+    if (!certo) { falhou.hidden = false; return; }
+  }
   const ok = document.getElementById('form-success');
   document.getElementById('success-title').textContent = 'Mensagem enviada, ' + nome + '!';
   this.hidden = true;
@@ -1541,6 +1568,64 @@ const Player = (function () {
   try { jaVisto = !!sessionStorage.getItem(CHAVE); } catch (err) {}
   if (!jaVisto) setTimeout(abre, ATRASO_CAPTURA);
 })();
+
+/* ============ LIGAÇÃO COM O PAINEL (Supabase) ============
+   1. Troca os vídeos acima pelos que estão no painel. Se o banco não responder, ficam os da lista fixa.
+   2. Registra a visita: só o dia, a página e de onde veio. Nada da pessoa. */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.banco) return;
+  const simples = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const fixo = new Map(TRABALHOS.concat(DESTAQUES).map(t => [t.video, t])); /* de onde vêm as capas e os textos que já existiam */
+
+  (async () => {
+    const { data, error } = await window.banco.rpc('videos_do_site');
+    if (error || !Array.isArray(data)) return;
+    const nichos = NICHOS.slice();
+    const idDoNicho = nome => {
+      const n = nichos.find(x => simples(x.nome) === simples(nome) || x.id === simples(nome));
+      if (n) return n.id;
+      const novo = { id: simples(nome).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'outros', icone: 'video', nome: nome || 'Outros' };
+      if (!nichos.some(x => x.id === novo.id)) nichos.push(novo);
+      return novo.id;
+    };
+    const destaques = [], trabalhos = [];
+    data.forEach(v => {
+      const antes = fixo.get(v.link) || {};
+      if (String(v.destaque || '').trim()) {
+        /* "2,4M views" vira 2,4M em letra grande e "views" embaixo */
+        const m = /^([+]?\s*\d[\d.,]*\s*(?:mil(?![a-zõ])|milhões|milhão|mi(?![a-z])|[kmb](?![a-z])|%|x(?![a-z]))?)\s*(.*)$/i.exec(v.destaque.trim());
+        destaques.push({ video: v.link, capa: antes.capa || '', numero: m ? m[1] : v.destaque, rotulo: m ? m[2] : '', titulo: v.titulo, nicho: v.nicho || '', contexto: antes.contexto || '' });
+      } else {
+        trabalhos.push({ titulo: v.titulo, nicho: idDoNicho(v.nicho), marca: v.marca || v.titulo, formato: v.formato || '', video: v.link, capa: antes.capa || '' });
+      }
+    });
+    /* só redesenha o que mudou, para a página não piscar */
+    const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    if (!igual(destaques, DESTAQUES)) montaDestaques(destaques);
+    document.querySelectorAll('a[href="#destaques"]').forEach(a => { const li = a.closest('li') || a; li.hidden = !destaques.length; });
+    if (!igual(trabalhos, TRABALHOS)) { montaTrabalhos(nichos, trabalhos); ligaPrevia(); }
+  })().catch(() => {});
+
+  (async () => {
+    /* uma visita por pessoa a cada vez que ela abre o site; as suas, com o painel aberto, não contam */
+    if (location.hostname !== 'ugclaiscosta.github.io' || navigator.webdriver) return;
+    try { if (sessionStorage.getItem('laiscosta_visita')) return; } catch (err) {}
+    const { data } = await window.banco.auth.getSession();
+    if (data && data.session) return;
+    const r = await window.banco.from('visitas').insert({ pagina: location.pathname.slice(0, 200), origem: deOndeVeio() });
+    if (!r.error) try { sessionStorage.setItem('laiscosta_visita', '1'); } catch (err) {}
+  })().catch(() => {});
+});
+function deOndeVeio() {
+  const marcado = new URLSearchParams(location.search).get('utm_source');
+  let site = marcado || '';
+  if (!site && document.referrer) { try { site = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (err) {} }
+  if (!marcado && site === location.hostname) site = '';
+  if (!site && /Instagram/i.test(navigator.userAgent)) site = 'instagram';
+  const nomes = [[/instagram|^ig$/i, 'Instagram'], [/whatsapp|wa\.me/i, 'WhatsApp'], [/tiktok/i, 'TikTok'], [/google/i, 'Google'], [/youtu/i, 'YouTube'], [/facebook|^fb$/i, 'Facebook'], [/linkedin|lnkd/i, 'LinkedIn'], [/linktr/i, 'Linktree'], [/bing/i, 'Bing']];
+  const achado = nomes.find(n => n[0].test(site));
+  return (achado ? achado[1] : site || 'Direto').slice(0, 100);
+}
 
 /* Ano automático no rodapé */
 document.getElementById('ano').textContent = new Date().getFullYear();

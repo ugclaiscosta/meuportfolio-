@@ -1,0 +1,43 @@
+/* Visual do login e do admin: mesmas cores, fonte e cantos do portfólio */
+:root{
+  --espresso:#2a1a13;--brown:#3b2820;--mocha:#6a4836;--caramel:#a67b5b;--caramel-dark:#7d5539;
+  --latte:#dcc4ad;--sand:#ede2d5;--cream:#f8f3ec;--white:#fffdfa;
+  --line:rgba(59,40,32,.14);--muted:#6b5549;
+  --vermelho:#9c2f22;--vermelho-f:#f8dfd9;--amarelo:#755000;--amarelo-f:#fbeabf;--verde:#3f6135;--verde-f:#e1ebd8;--azul:#3a5a72;--azul-f:#dde8ee;
+  --font:'Helvetica Now Display','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --sombra:0 10px 30px -14px rgba(42,26,19,.3);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--brown);font:400 .95rem/1.5 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.25;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--caramel);outline-offset:2px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.logo{font-weight:700;font-size:1.15rem;letter-spacing:-.04em;text-decoration:none}
+.logo em{font-weight:500}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:.45rem 1rem;border-radius:999px;background:var(--sand);font-weight:600;font-size:.9rem;text-decoration:none;white-space:nowrap;transition:background .15s}
+.btn:hover{background:var(--latte)}
+.btn .ico{width:16px;height:16px}
+.btn-main{background:var(--brown);color:var(--cream)}
+.btn-main:hover{background:var(--mocha)}
+.btn-perigo{background:none;color:var(--vermelho)}
+.btn-perigo:hover{background:var(--vermelho-f)}
+.btn[disabled]{opacity:.55;cursor:default}
+
+.campo{display:block}
+.campo > span{display:block;font-weight:500;font-size:.85rem;margin-bottom:5px}
+.campo small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px;line-height:1.4}
+.campo input,.campo select,.campo textarea,.entrada{width:100%;min-height:42px;padding:.5rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--white);font-size:1rem}
+.campo textarea{min-height:84px;resize:vertical;display:block}
+input::placeholder,textarea::placeholder{color:#8a7467}
+.faixa{padding:.7rem .95rem;border-radius:12px;font-size:.9rem;line-height:1.4}
+.faixa.erro{background:var(--vermelho-f);color:var(--vermelho)}
+.faixa.certo{background:var(--verde-f);color:var(--verde)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}}
