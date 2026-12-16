@@ -257,7 +257,7 @@
   /* Fototeca */
   .fototeca{margin-top:clamp(72px,8vw,112px)}
   .foto-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border-radius:28px;overflow:hidden}
-  .foto-grid img{width:100%;aspect-ratio:1;object-fit:cover}
+  .foto-grid img{width:100%;aspect-ratio:4 / 5;object-fit:cover}
 
   /* ============ SERVIÇOS (lista no estilo Ajustes) ============ */
   #servicos{background:var(--sand)}
@@ -438,8 +438,7 @@
     .nicho-head .app-ico{width:48px;height:48px;border-radius:12px}
     .voltar span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
     .voltar{width:44px;justify-content:center;flex-shrink:0;border-radius:50%;background:var(--sand)}
-    .foto-grid{grid-template-columns:repeat(3,1fr);gap:4px;border-radius:22px}
-    .foto-grid img:last-child{display:none}
+    .foto-grid{grid-template-columns:1fr 1fr;gap:4px;border-radius:22px}
     .services-grid{padding:4px 20px;border-radius:28px}
     .service{gap:15px}
     .service .app-ico{width:48px;height:48px;border-radius:12px}
@@ -938,19 +937,19 @@ const TRABALHOS = [
   { titulo: "Acessórios 12", nicho: "acessorios",  marca: "Kafka",               formato: "vídeo 9:16", video: "https://youtube.com/shorts/c_3CgiCQ0kM", capa: "midia/video-acessorios-12.jpg" }
 ];
 
-/* Fototeca: fotos quadradas na pasta midia.
+/* Fototeca: fotos em pé (proporção 4 por 5) na pasta midia.
    foto: arquivo da foto | descricao: o que aparece nela (para quem usa leitor de tela) */
 const FOTOTECA = [
-  { foto: "midia/fototeca-01.jpg", descricao: "Pés usando chinelo marrom" },
-  { foto: "midia/fototeca-02-hd.jpg", descricao: "Laís de óculos escuros segurando uma taça" },
-  { foto: "midia/capa-suplemento.jpg", descricao: "Laís segurando um pote de suplemento" },
-  { foto: "midia/capa-relogio.jpg", descricao: "Relógio dourado em foto preto e branco" },
-  { foto: "midia/fototeca-05.jpg", descricao: "Laís segurando um produto para cabelo" },
-  { foto: "midia/fototeca-06.jpg", descricao: "Laís e outra mulher sorrindo com joias douradas" },
-  { foto: "midia/fototeca-07.jpg", descricao: "Laís passando gloss em frente ao espelho" },
-  { foto: "midia/fototeca-08.jpg", descricao: "Laís com um frasco de perfume" },
-  { foto: "midia/fototeca-09.jpg", descricao: "Camiseta estampada com capinha de celular de cordão" },
-  { foto: "midia/fototeca-10.jpg", descricao: "Laís maquiada usando brinco dourado" }
+  { foto: "midia/foto-elseve.jpg", descricao: "Laís segurando shampoo e condicionador Elseve Liso dos Sonhos" },
+  { foto: "midia/foto-eudora.jpg", descricao: "Reflexo no espelho de Laís com batom líquido Eudora" },
+  { foto: "midia/foto-natura.jpg", descricao: "Protetor solar facial Natura na borda da piscina, com Laís ao fundo" },
+  { foto: "midia/foto-loofer.jpg", descricao: "Laís de costas olhando para a câmera com um frasco Loofer Brazil" },
+  { foto: "midia/foto-lamery.jpg", descricao: "Laís sorrindo com um creme Lamery na frente do olho" },
+  { foto: "midia/foto-thermosy.jpg", descricao: "Laís com uma cápsula entre os dentes e o pote do suplemento Thermosy nas mãos" },
+  { foto: "midia/foto-look.jpg", descricao: "Laís de corpo inteiro com camiseta marrom, saia preta e tênis branco" },
+  { foto: "midia/foto-spray.jpg", descricao: "Laís de olhos fechados com um spray para cabelo na mão" },
+  { foto: "midia/foto-camiseta.jpg", descricao: "Camiseta estampada com capinha de celular branca de cordão" },
+  { foto: "midia/foto-thermosy-cintura.jpg", descricao: "Pote do suplemento Thermosy apoiado na cintura" }
 ];
 
 /* Serviços da seção "Como eu te ajudo" */
@@ -1286,7 +1285,7 @@ document.getElementById('results').innerHTML = RESULTADOS.map(r =>
 
 /* Fototeca */
 document.getElementById('foto-grid').innerHTML = FOTOTECA.map(f =>
-  '<img src="' + esc(f.foto) + '" alt="' + esc(f.descricao) + '" width="220" height="220" loading="lazy">'
+  '<img src="' + esc(f.foto) + '" alt="' + esc(f.descricao) + '" width="800" height="1000" loading="lazy">'
 ).join('');
 
 /* AirDrop da capa: brincadeira no botão Recusar */
