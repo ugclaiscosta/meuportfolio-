@@ -860,7 +860,7 @@ const DESTAQUES = [
     titulo: "Campanha Vyta", nicho: "Acessórios",
     contexto: "Esse vídeo rodou em ADS e foi responsável por ZERAR O ESTOQUE dos anéis." },
   { video: "https://www.instagram.com/reel/DSTKRNGkWtX/", capa: "midia/capa-03.jpg", numero: "+10 mil", rotulo: "views no reels",
-    titulo: "Campanha AQN", nicho: "Fitness",
+    titulo: "Campanha AQN", nicho: "Fitness e Bem-estar",
     contexto: "Vídeo essencial para acabar com a dúvida recorrente de como usar o top." }
 ];
 
@@ -888,7 +888,7 @@ const MARCAS = [
    Cada nicho com vídeo ganha a própria página, nesta ordem. Nicho sem vídeo não aparece:
    quando você colocar um vídeo nele, a página e o atalho surgem sozinhos. */
 const NICHOS = [
-  { id: "aplicativos", icone: "celular", nome: "Aplicativos" },
+  { id: "aplicativos", icone: "celular", nome: "Aplicativos, Tech e IA" },
   { id: "skincare",    icone: "gota", nome: "Skincare e Autocuidado" },
   { id: "maquiagem",   icone: "batom", nome: "Maquiagem" },
   { id: "cabelo",      icone: "pente", nome: "Cabelo" },
@@ -896,9 +896,8 @@ const NICHOS = [
   { id: "beleza",      icone: "brilho", nome: "Beleza" },
   { id: "moda",        icone: "cabide", nome: "Moda" },
   { id: "casa",        icone: "casa", nome: "Casa e decoração" },
-  { id: "fitness",     icone: "peso", nome: "Fitness" },
-  { id: "pet",         icone: "pata", nome: "Pet" },
-  { id: "tech",        icone: "notebook", nome: "Tech" }
+  { id: "fitness",     icone: "peso", nome: "Fitness e Bem-estar" },
+  { id: "pet",         icone: "pata", nome: "Pet" }
 ];
 
 /* Galeria de trabalhos.
@@ -909,9 +908,14 @@ const NICHOS = [
    capa: imagem de capa na pasta midia, ex.: "midia/trabalho-01.jpg"
          ("" usa a capa automática do YouTube ou do .mp4, ou o bloco com degradê) */
 const TRABALHOS = [
-  /* Aplicativos */
+  /* Aplicativos, Tech e IA */
   { titulo: "Aplicativo 01", nicho: "aplicativos", marca: "QuiMed",              formato: "vídeo 9:16", video: "https://youtube.com/shorts/YzcJ5irdy4Q", capa: "midia/video-aplicativos-01.jpg" },
   { titulo: "Aplicativo 02", nicho: "aplicativos", marca: "Added Today",         formato: "vídeo 9:16", video: "https://youtube.com/shorts/g7aoEsyxSeg", capa: "midia/video-aplicativos-02.jpg" },
+  { titulo: "Aplicativo 03", nicho: "aplicativos", marca: "Grupo de Promoção para Pobres", formato: "vídeo 9:16", video: "https://youtube.com/shorts/nN17C1xVozg", capa: "" },
+  { titulo: "Aplicativo 04", nicho: "aplicativos", marca: "Grupo de Promoção para Pobres", formato: "vídeo 9:16", video: "https://youtube.com/shorts/94FtDTC7SvM", capa: "" },
+  { titulo: "Aplicativo 05", nicho: "aplicativos", marca: "Grupo de Promoção para Pobres", formato: "vídeo 9:16", video: "https://youtube.com/shorts/IdhLsHlJRRw", capa: "" },
+  { titulo: "Aplicativo 06", nicho: "aplicativos", marca: "Grupo de Promoção para Pobres", formato: "vídeo 9:16", video: "https://youtube.com/shorts/jFkmyXlDKzU", capa: "" },
+  { titulo: "Aplicativo 07", nicho: "aplicativos", marca: "Rei da Promo", formato: "vídeo 9:16", video: "https://youtube.com/shorts/qCfyeTOdB3I", capa: "" },
   /* Skincare (marcas misturadas de propósito, para não repetir a mesma lado a lado) */
   { titulo: "Skincare 05",   nicho: "skincare",    marca: "Rosa Selvagem",       formato: "vídeo 9:16", video: "https://youtube.com/shorts/dc8--Zp5E4g", capa: "midia/video-skincare-05.jpg" },
   { titulo: "Skincare 01",   nicho: "skincare",    marca: "Beyoung",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/U00yvquO03k", capa: "midia/video-skincare-01.jpg" },
@@ -927,8 +931,16 @@ const TRABALHOS = [
   /* Maquiagem */
   { titulo: "Maquiagem 01",  nicho: "maquiagem",   marca: "Quem Disse Berenice", formato: "vídeo 9:16", video: "https://youtube.com/shorts/DRayDO5oLKc", capa: "midia/video-maquiagem-01.jpg" },
   { titulo: "Maquiagem 02",  nicho: "maquiagem",   marca: "Quem Disse Berenice", formato: "vídeo 9:16", video: "https://youtube.com/shorts/0Thdwyr5hS0", capa: "midia/video-maquiagem-02.jpg" },
+  { titulo: "Maquiagem 03", nicho: "maquiagem", marca: "L'Oréal", formato: "vídeo 9:16", video: "https://youtube.com/shorts/5UgU5Ppgsfk", capa: "" },
+  { titulo: "Maquiagem 04", nicho: "maquiagem", marca: "Louisance", formato: "vídeo 9:16", video: "https://youtube.com/shorts/YPmtXsetPbI", capa: "" },
+  { titulo: "Maquiagem 05", nicho: "maquiagem", marca: "Boca Rosa", formato: "vídeo 9:16", video: "https://youtube.com/shorts/QdWP-fKqB3g", capa: "" },
   /* Cabelo */
   { titulo: "Cabelo 01",     nicho: "cabelo",      marca: "Eudora",              formato: "vídeo 9:16", video: "https://youtube.com/shorts/oK9UBju-6R8", capa: "midia/video-cabelo-01.jpg" },
+  { titulo: "Cabelo 02", nicho: "cabelo", marca: "Meo Meo", formato: "vídeo 9:16", video: "https://youtube.com/shorts/FMsVUi4SB10", capa: "" },
+  { titulo: "Cabelo 03", nicho: "cabelo", marca: "Pantene", formato: "vídeo 9:16", video: "https://youtube.com/shorts/QL2H1WFv81s", capa: "" },
+  { titulo: "Cabelo 04", nicho: "cabelo", marca: "Pantene", formato: "vídeo 9:16", video: "https://youtube.com/shorts/J8BXTuB6zkM", capa: "" },
+  /* Fora do ar: o YouTube diz "Vídeo indisponível" (17/12/2026). Quando voltar a tocar, tire esta linha do comentário.
+  { titulo: "Cabelo 05", nicho: "cabelo", marca: "Loofer", formato: "vídeo 9:16", video: "https://youtube.com/shorts/FKGtu-wXQvk", capa: "" }, */
   /* Acessórios (marcas misturadas de propósito) */
   { titulo: "Acessórios 01", nicho: "acessorios",  marca: "Litet",               formato: "vídeo 9:16", video: "https://youtube.com/shorts/P3S9Exe5b8k", capa: "midia/video-acessorios-01.jpg" },
   { titulo: "Acessórios 06", nicho: "acessorios",  marca: "Vyta",                formato: "vídeo 9:16", video: "https://youtube.com/shorts/RqRoDcScTOc", capa: "midia/video-acessorios-06.jpg" },
@@ -942,7 +954,13 @@ const TRABALHOS = [
   { titulo: "Acessórios 13", nicho: "acessorios",  marca: "Azaleia",             formato: "vídeo 9:16", video: "https://youtube.com/shorts/Wz5KuSZWIyU", capa: "midia/video-acessorios-13.jpg" },
   { titulo: "Acessórios 04", nicho: "acessorios",  marca: "Litet",               formato: "vídeo 9:16", video: "https://youtube.com/shorts/i96qYY4JU78", capa: "midia/video-acessorios-04.jpg" },
   { titulo: "Acessórios 08", nicho: "acessorios",  marca: "Vyta",                formato: "vídeo 9:16", video: "https://youtube.com/shorts/O7jxLZVZ8hY", capa: "midia/video-acessorios-08.jpg" },
-  { titulo: "Acessórios 12", nicho: "acessorios",  marca: "Kafka",               formato: "vídeo 9:16", video: "https://youtube.com/shorts/c_3CgiCQ0kM", capa: "midia/video-acessorios-12.jpg" }
+  { titulo: "Acessórios 12", nicho: "acessorios",  marca: "Kafka",               formato: "vídeo 9:16", video: "https://youtube.com/shorts/c_3CgiCQ0kM", capa: "midia/video-acessorios-12.jpg" },
+  /* Fitness e Bem-estar */
+  { titulo: "Fitness 01", nicho: "fitness", marca: "Greensy", formato: "vídeo 9:16", video: "https://youtube.com/shorts/AT1jjhtYHzA", capa: "" },
+  { titulo: "Fitness 02", nicho: "fitness", marca: "AQN Sport", formato: "vídeo 9:16", video: "https://youtube.com/shorts/D2rpqPGsj6U", capa: "" },
+  { titulo: "Fitness 03", nicho: "fitness", marca: "Greensy", formato: "vídeo 9:16", video: "https://youtube.com/shorts/CPdZJ4Pt1CE", capa: "" },
+  { titulo: "Fitness 04", nicho: "fitness", marca: "AQN Sport", formato: "vídeo 9:16", video: "https://youtube.com/shorts/EKajRNxGflU", capa: "" },
+  { titulo: "Fitness 05", nicho: "fitness", marca: "Olympikus", formato: "vídeo 9:16", video: "https://youtube.com/shorts/nqObbxBFeEk", capa: "" }
 ];
 
 /* Fototeca: fotos em pé (proporção 4 por 5) na pasta midia.
@@ -1069,7 +1087,7 @@ function identificaVideo(url) {
          Por isso o endereço do site vai junto no "origin". */
       src: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&playsinline=1&rel=0' +
            (/^https?:$/.test(location.protocol) ? '&origin=' + encodeURIComponent(location.origin) : ''),
-      thumb: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg',
+      thumb: 'https://i.ytimg.com/vi/' + m[1] + '/oardefault.jpg', /* capa vertical em alta; se o vídeo não tiver, protegeCapas usa a hqdefault */
       formato: shorts ? 'vertical' : 'horizontal'
     };
   }
@@ -1101,7 +1119,11 @@ function capaVideo(info, capa, degrade, legenda) {
 /* Se a imagem de capa não existir, volta para o fundo com degradê */
 function protegeCapas(raiz) {
   raiz.querySelectorAll('img.cover-media').forEach(img => {
+    /* o YouTube responde com uma imagem cinza de 120px quando a capa em alta não existe */
+    const simples = () => img.src.includes('/oardefault.') && (img.src = img.src.replace('/oardefault.', '/hqdefault.'));
+    img.addEventListener('load', () => { if (img.naturalWidth <= 120) simples(); });
     img.addEventListener('error', () => {
+      if (simples()) return;
       const ph = img.parentElement;
       ph.classList.remove('has-cover');
       img.remove();

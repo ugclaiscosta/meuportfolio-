@@ -277,7 +277,7 @@ function confirma(nome, fazer) {
 }
 
 /* ============ 5. ABA PORTFÓLIO ============ */
-const NICHOS_SITE = ['Aplicativos', 'Skincare e Autocuidado', 'Maquiagem', 'Cabelo', 'Moda e Acessórios', 'Beleza', 'Moda', 'Casa e decoração', 'Fitness', 'Pet', 'Tech'];
+const NICHOS_SITE = ['Aplicativos, Tech e IA', 'Skincare e Autocuidado', 'Maquiagem', 'Cabelo', 'Moda e Acessórios', 'Beleza', 'Moda', 'Casa e decoração', 'Fitness e Bem-estar', 'Pet'];
 const LINK_VIDEO = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)[\w-]{11}|instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/[\w-]+|tiktok\.com\/@[\w.-]+\/video\/\d+|drive\.google\.com\/(?:file\/d\/|open\?(?:[^#]*&)?id=)[\w-]+|\.(?:mp4|webm|mov|m4v)(?:\?|$)/i;
 const videosEmOrdem = () => dados.videos.slice().sort((a, b) => numero(a.ordem) - numero(b.ordem) || a.id - b.id);
 /* Conta quantas vezes cada valor aparece e devolve do maior para o menor */
