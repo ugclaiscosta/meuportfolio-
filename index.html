@@ -225,8 +225,8 @@
   .chip svg{width:20px;height:20px;color:var(--caramel-dark);transition:color .2s}
   .chip:hover{background:var(--brown);color:var(--cream)}
   .chip:hover svg{color:var(--latte)}
-  /* uma página para cada nicho, com todos os vídeos à mostra */
-  .nicho{padding-top:clamp(68px,8vw,112px);scroll-margin-top:-6px}
+  /* um carrossel para cada nicho */
+  .nicho{padding-top:clamp(52px,5.5vw,78px);scroll-margin-top:-6px}
   .nicho-head{display:flex;align-items:center;gap:16px;padding-bottom:20px;margin-bottom:34px;border-bottom:1px solid var(--line)}
   .nicho-head h3{font-size:clamp(1.55rem,3vw,2.2rem);font-weight:700;letter-spacing:-.04em;line-height:1.08}
   .nicho-head p{color:var(--muted);font-size:1rem;line-height:1.3;margin-top:.25rem}
@@ -235,6 +235,16 @@
   .voltar:hover{text-decoration:underline;text-underline-offset:4px}
   .works-grid{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:38px 25px}
   .work{width:220px}
+  /* carrossel: anda sozinho da esquerda para a direita e dá a volta (movimento em ligaCarrosseis) */
+  .works-grid.carrossel{flex-wrap:nowrap;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 0 30px;margin-bottom:-30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .carrossel::-webkit-scrollbar{display:none}
+  .carrossel .work{flex:none;margin-right:var(--vao,25px)}
+  .setas{display:flex;gap:8px;margin-left:auto}
+  .setas + .voltar{margin-left:10px}
+  .setas button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--sand);color:var(--brown);cursor:pointer;transition:background .2s,color .2s}
+  .setas button:hover{background:var(--brown);color:var(--cream)}
+  .setas svg{width:20px;height:20px}
+  .setas .antes svg{transform:scaleX(-1)}
   .work-play{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:42px}
   /* prévia sem som ao passar o mouse. O iframe é mais alto que a moldura para o título do YouTube
      ficar fora da área visível, e é montado 3 vezes maior e encolhido: a imagem sai mais nítida e
@@ -433,6 +443,10 @@
     .hero-stats span{font-size:.9rem}
     .works-grid{gap:30px 14px}
     .work{width:calc(50% - 7px)}
+    .works-grid.carrossel{margin-inline:calc(50% - 50vw)}
+    .carrossel .work{width:158px;margin-right:var(--vao,14px)}
+    .setas{display:none} /* no celular, é só arrastar com o dedo */
+    .setas + .voltar{margin-left:auto}
     .curto .work:only-child{width:min(230px,70%)}
     .works-grid .phone{padding:6px;border-radius:32px}
     .works-grid .phone .ph{border-radius:26px}
@@ -649,7 +663,7 @@
       <nav class="filters" id="filters" aria-label="Ir para um nicho"></nav>
     </div>
 
-    <!-- Uma página por nicho, com todos os vídeos à mostra -->
+    <!-- Um carrossel por nicho -->
     <div id="nichos"></div>
 
     <div class="container">
@@ -1177,30 +1191,100 @@ function montaTrabalhos(nichos, trabalhos) {
     '<a class="chip" href="#nicho-' + esc(n.id) + '">' + icone(n.icone) + esc(n.nome) + '</a>'
   ).join('');
 
-  function cartao(t, i) {
+  function cartao(t, i, copia) {
     const info = identificaVideo(t.video);
     const c = capaVideo(info, t.capa, degrades[i % 3], t.formato);
     let capa;
     if (info) {
-      capa = '<button type="button" class="work-play" data-video="' + esc(t.video) + '" data-titulo="' + esc(t.marca) + '" aria-label="Assistir aqui: vídeo para ' + esc(t.marca) + '">' +
+      capa = '<button type="button" class="work-play"' + (copia ? ' tabindex="-1"' : '') + ' data-video="' + esc(t.video) + '" data-titulo="' + esc(t.marca) + '" aria-label="Assistir aqui: vídeo para ' + esc(t.marca) + '">' +
         '<span class="phone"><span class="ph ' + c.cls + '" aria-hidden="true">' + c.html + '<span class="play">' + ICONE_PLAY + '</span></span></span></button>';
     } else {
       capa = '<div class="phone"><div class="ph ' + c.cls + '" role="img" aria-label="Capa do trabalho ' + esc(t.titulo) + ' para ' + esc(t.marca) + '">' + c.html + '</div></div>';
     }
-    return '<article class="work">' + capa + '<div class="work-info"><h4>' + esc(t.marca) + '</h4></div></article>';
+    return '<article class="work"' + (copia ? ' aria-hidden="true"' : '') + '>' + capa + '<div class="work-info"><h4>' + esc(t.marca) + '</h4></div></article>';
   }
 
   raiz.innerHTML = comTrabalho.map(n => {
     const lista = trabalhos.filter(t => t.nicho === n.id);
+    /* A partir de 3 vídeos vira carrossel: a lista entra 3 vezes para ele dar a volta sem emenda */
+    const roda = lista.length > 2;
+    const fila = copia => lista.map((t, i) => cartao(t, i, copia)).join('');
     return '<section class="nicho' + (lista.length < 3 ? ' curto' : '') + '" id="nicho-' + esc(n.id) + '" aria-labelledby="titulo-nicho-' + esc(n.id) + '"><div class="container">' +
       '<div class="nicho-head"><i class="app-ico" aria-hidden="true">' + icone(n.icone) + '</i>' +
       '<div><h3 id="titulo-nicho-' + esc(n.id) + '">' + esc(n.nome) + '</h3>' +
       '<p>' + lista.length + (lista.length === 1 ? ' vídeo' : ' vídeos') + '. Toque para assistir.</p></div>' +
+      (roda ? '<div class="setas"><button type="button" class="antes" data-lado="-1" aria-label="Vídeos anteriores de ' + esc(n.nome) + '">' + icone('seta') + '</button>' +
+        '<button type="button" data-lado="1" aria-label="Próximos vídeos de ' + esc(n.nome) + '">' + icone('seta') + '</button></div>' : '') +
       '<a class="voltar" href="#trabalhos">' + icone('subir') + '<span>Todos os nichos</span></a></div>' +
-      '<div class="works-grid">' + lista.map(cartao).join('') + '</div>' +
+      '<div class="works-grid' + (roda ? ' carrossel' : '') + '">' + (roda ? fila(true) + fila(false) + fila(true) : fila(false)) + '</div>' +
       '</div></section>';
   }).join('');
   protegeCapas(raiz);
+  raiz.querySelectorAll('.carrossel').forEach(ligaCarrossel);
+}
+
+/* Carrossel dos nichos: anda devagar da esquerda para a direita, sem fim.
+   Para quando o mouse está em cima, quando a pessoa arrasta, usa as setas ou o teclado, e com o player aberto.
+   Para quem pede menos movimento no aparelho, não anda sozinho: só com o dedo ou as setas. */
+const VELOCIDADE_CARROSSEL = 30; /* pontos por segundo */
+let usandoTab = false;
+document.addEventListener('keydown', e => { if (e.key === 'Tab') usandoTab = true; });
+document.addEventListener('pointerdown', () => { usandoTab = false; });
+function ligaCarrossel(el) {
+  const total = el.children.length / 3;
+  let volta = 0, pos = 0, falta = 0, espera = 0, antes = 0, quadro = 0, mouse = false, dedo = false;
+
+  function mede() {
+    const largura = el.children[0].offsetWidth, vaoMinimo = innerWidth <= 640 ? 14 : 25;
+    if (!largura) return;
+    /* com poucos vídeos, abre o espaço para o mesmo não aparecer duas vezes lado a lado */
+    const vao = Math.max(vaoMinimo, Math.ceil(el.clientWidth / total - largura));
+    const onde = volta ? pos / volta : 1;
+    el.style.setProperty('--vao', vao + 'px');
+    volta = total * (largura + vao);
+    pos = onde * volta;
+    el.scrollLeft = pos;
+  }
+  function anda(agora) {
+    if (!el.isConnected) return;
+    quadro = requestAnimationFrame(anda);
+    const passou = Math.min(50, agora - antes);
+    antes = agora;
+    /* a pessoa rolou: acompanha e espera ela terminar */
+    if (Math.abs(el.scrollLeft - pos) > 2) { pos = el.scrollLeft; espera = agora + 2000; falta = 0; }
+    const noTeclado = usandoTab && el.contains(document.activeElement);
+    if (falta) {
+      const passo = reduzMovimento || Math.abs(falta) < 1 ? falta : falta * Math.min(1, passou / 110);
+      pos += passo;
+      falta -= passo;
+      espera = agora + 4000;
+    } else if (reduzMovimento || mouse || dedo || noTeclado || agora < espera || Player.aberto()) {
+      return;
+    } else {
+      pos -= VELOCIDADE_CARROSSEL * passou / 1000;
+    }
+    if (pos < volta * .5) pos += volta;
+    else if (pos > volta * 1.5) pos -= volta;
+    el.scrollLeft = pos;
+  }
+
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') mouse = true; });
+  el.addEventListener('pointerleave', () => { mouse = false; });
+  el.addEventListener('touchstart', () => { dedo = true; falta = 0; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(t => el.addEventListener(t, () => { dedo = false; espera = performance.now() + 2000; }));
+  el.parentElement.querySelector('.setas').addEventListener('click', e => {
+    const b = e.target.closest('[data-lado]');
+    if (!b) return;
+    const cartao = volta / total;
+    falta += b.dataset.lado * cartao * Math.max(1, Math.floor(el.clientWidth / cartao) - 1);
+  });
+  new ResizeObserver(mede).observe(el);
+  mede();
+  /* só trabalha quando está na tela */
+  new IntersectionObserver(x => {
+    cancelAnimationFrame(quadro);
+    if (x[x.length - 1].isIntersecting) { antes = performance.now(); quadro = requestAnimationFrame(anda); }
+  }).observe(el);
 }
 montaTrabalhos(NICHOS, TRABALHOS);
 
