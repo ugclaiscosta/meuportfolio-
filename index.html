@@ -235,7 +235,7 @@
   .voltar:hover{text-decoration:underline;text-underline-offset:4px}
   .works-grid{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:38px 25px}
   .work{width:220px}
-  /* carrossel: anda sozinho da esquerda para a direita e dá a volta (movimento em ligaCarrosseis) */
+  /* carrossel: anda sozinho da direita para a esquerda e dá a volta (movimento em ligaCarrosseis) */
   .works-grid.carrossel{flex-wrap:nowrap;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 0 30px;margin-bottom:-30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
   .carrossel::-webkit-scrollbar{display:none}
   .carrossel .work{flex:none;margin-right:var(--vao,25px)}
@@ -1223,7 +1223,7 @@ function montaTrabalhos(nichos, trabalhos) {
   raiz.querySelectorAll('.carrossel').forEach(ligaCarrossel);
 }
 
-/* Carrossel dos nichos: anda devagar da esquerda para a direita, sem fim.
+/* Carrossel dos nichos: anda devagar da direita para a esquerda, sem fim.
    Para quando o mouse está em cima, quando a pessoa arrasta, usa as setas ou o teclado, e com o player aberto.
    Para quem pede menos movimento no aparelho, não anda sozinho: só com o dedo ou as setas. */
 const VELOCIDADE_CARROSSEL = 30; /* pontos por segundo */
@@ -1261,7 +1261,7 @@ function ligaCarrossel(el) {
     } else if (reduzMovimento || mouse || dedo || noTeclado || agora < espera || Player.aberto()) {
       return;
     } else {
-      pos -= VELOCIDADE_CARROSSEL * passou / 1000;
+      pos += VELOCIDADE_CARROSSEL * passou / 1000;
     }
     if (pos < volta * .5) pos += volta;
     else if (pos > volta * 1.5) pos -= volta;
