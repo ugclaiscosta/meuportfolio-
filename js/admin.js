@@ -288,12 +288,53 @@ function ranking(lista, f) {
 }
 const faixaNumeros = l => '<dl class="bloco faixa-num">' + l.map(x => '<div><dt>' + x[0] + '</dt><dd' + (x[3] ? ' class="texto"' : '') + '>' + esc(x[1]) + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</dd></div>').join('') + '</dl>';
 
+/* A tabela visitas guarda quatro coisas. O site anota assim:
+   o endereço da página = uma visita; "video:link" = abriu um vídeo;
+   "secao:id" = a parte do site passou pela tela; "clique:nome" = clicou num contato. */
+const SECOES = [['inicio', 'Capa'], ['sobre', 'Sobre'], ['destaques', 'Destaques'], ['trabalhos', 'Trabalhos'], ['servicos', 'Serviços'], ['numeros', 'Números'], ['feedbacks', 'Feedbacks'], ['contato', 'Contato']];
+function separaVisitas() {
+  const r = { visitas: [], videos: new Map(), secoes: new Map(), cliques: new Map(), abertos: 0 };
+  const mais = (m, k) => m.set(k, (m.get(k) || 0) + 1);
+  dados.visitas.forEach(v => {
+    const p = String(v.pagina || ''), m = /^(video|secao|clique):(.+)$/.exec(p);
+    if (!m) r.visitas.push(v);
+    else if (m[1] === 'video') { mais(r.videos, m[2]); r.abertos++; }
+    else mais(m[1] === 'secao' ? r.secoes : r.cliques, m[2]);
+  });
+  return r;
+}
+const listaBarras = (l, maior) => '<ul class="origens">' + l.map(o => '<li><div><span>' + esc(o[0]) + '</span><b>' + esc(o[1]) + '</b></div><i style="width:' + Math.max(2, Math.min(100, divide(o[2], maior) * 100)).toFixed(1) + '%"></i></li>').join('') + '</ul>';
+function blocoVideosAbertos(ev) {
+  const porLink = new Map(dados.videos.map(v => [v.link, v]));
+  const l = [...ev.videos].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([link, n]) => {
+    const v = porLink.get(link);
+    return [v ? (v.marca || v.titulo) + (v.marca && v.nicho ? ' · ' + v.nicho : '') : 'Vídeo que saiu do painel', plural(n, 'pessoa', 'pessoas'), n];
+  });
+  return '<section class="bloco"><div class="bloco-topo"><h2>Vídeos mais abertos</h2></div>' + (l.length
+    ? '<p class="nota-bloco">Nos últimos 14 dias, ' + plural(ev.abertos, 'vídeo foi aberto', 'vídeos foram abertos') + ' no seu site. Cada pessoa conta uma vez por vídeo.</p>' + listaBarras(l, l[0][2])
+    : '<p class="vazio">Quando alguém der play num vídeo do seu site, ele aparece aqui. A coluna "Abriram", na lista de vídeos abaixo, mostra o número de cada um.</p>') + '</section>';
+}
+function blocoSecoes(ev, total) {
+  const vistas = SECOES.map(s => [s[1], ev.secoes.get(s[0]) || 0]);
+  const cliques = [...ev.cliques].sort((a, b) => b[1] - a[1]);
+  const base = Math.max(total, ...vistas.map(s => s[1]));
+  const pct = n => Math.round(divide(n, base) * 100) + '%';
+  const temAlgo = vistas.some(s => s[1]) || cliques.length;
+  return '<section class="bloco"><div class="bloco-topo"><h2>Até onde as pessoas rolam</h2></div>' + (temAlgo
+    ? '<p class="nota-bloco">De cada 100 visitas, quantas chegaram em cada parte do site.</p>' + listaBarras(vistas.map(s => [s[0], pct(s[1]), s[1]]), base) +
+      '<h3 class="sub-bloco">Cliques para falar com você</h3>' + (cliques.length
+        ? '<ul class="origens">' + cliques.map(c => '<li><div><span>' + esc(c[0]) + '</span><b>' + c[1] + '</b></div></li>').join('') + '</ul>'
+        : '<p class="nota-bloco">Ninguém clicou no WhatsApp, no e-mail ou no Instagram ainda.</p>')
+    : '<p class="vazio">Aqui vai aparecer até onde as pessoas descem no seu site e quantas clicam no WhatsApp, no e-mail ou no Instagram.</p>') + '</section>';
+}
+
 function abaPortfolio() {
   const dias = [];
   for (let i = 13; i >= 0; i--) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i); dias.push({ iso: iso(d), n: 0 }); }
-  dados.visitas.forEach(v => { const d = new Date(v.data || NaN), x = isNaN(d) ? null : dias.find(q => q.iso === iso(d)); if (x) x.n++; });
+  const ev = separaVisitas();
+  ev.visitas.forEach(v => { const d = new Date(v.data || NaN), x = isNaN(d) ? null : dias.find(q => q.iso === iso(d)); if (x) x.n++; });
   const total = soma(dias, d => d.n), maior = Math.max(0, ...dias.map(d => d.n));
-  const origens = ranking(dados.visitas, v => v.origem || 'Direto');
+  const origens = ranking(ev.visitas, v => v.origem || 'Direto');
   const noAr = dados.videos.filter(v => v.visivel);
   const nichos = ranking(noAr, v => v.nicho);
   const videos = videosEmOrdem();
@@ -314,14 +355,14 @@ function abaPortfolio() {
     : '<p class="vazio">Aqui vai aparecer se a pessoa veio do Instagram, do Google, do WhatsApp ou digitou o endereço.</p>') + '</section>';
 
   const tabela = '<section class="bloco"><div class="bloco-topo"><h2>Meus vídeos</h2><button class="btn btn-main" data-acao="novo-video">' + ico('mais') + 'Adicionar vídeo</button></div>' + (videos.length
-    ? '<div class="rola"><table id="tab-videos"><thead><tr><th><span class="so-leitor">Mudar a ordem</span></th><th>Título</th><th>Marca</th><th>Nicho</th><th>Formato</th><th>Destaque</th><th><span class="so-leitor">Ações</span></th></tr></thead><tbody>' +
+    ? '<div class="rola"><table id="tab-videos"><thead><tr><th><span class="so-leitor">Mudar a ordem</span></th><th>Título</th><th>Marca</th><th>Nicho</th><th>Formato</th><th>Destaque</th><th class="nowrap" title="Quantas pessoas abriram nos últimos 14 dias">Abriram</th><th><span class="so-leitor">Ações</span></th></tr></thead><tbody>' +
       videos.map(v => '<tr data-id="' + v.id + '"' + (v.visivel ? '' : ' class="escondido"') + '><td class="pega">' + botaoIco('arrastar', 'alca', 'Arrastar para mudar a ordem. No teclado, use as setas', 'alca') + '</td>' +
-        '<td><button class="linha-botao" data-acao="edita-video">' + esc(v.titulo) + '</button></td><td>' + esc(v.marca) + '</td><td>' + esc(v.nicho) + '</td><td class="nowrap">' + esc(v.formato) + '</td><td>' + (v.destaque ? '<span class="pil amarelo">' + esc(v.destaque) + '</span>' : '') + '</td><td class="acoes">' +
+        '<td><button class="linha-botao" data-acao="edita-video">' + esc(v.titulo) + '</button></td><td>' + esc(v.marca) + '</td><td>' + esc(v.nicho) + '</td><td class="nowrap">' + esc(v.formato) + '</td><td>' + (v.destaque ? '<span class="pil amarelo">' + esc(v.destaque) + '</span>' : '') + '</td><td class="num">' + (ev.videos.get(v.link) || 0) + '</td><td class="acoes">' +
         (/^https?:\/\//i.test(v.link || '') ? '<a class="ib" href="' + esc(v.link) + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir o vídeo" title="Abrir o vídeo">' + ico('fora') + '</a>' : '') +
         botaoIco('olho', v.visivel ? 'olho' : 'olhofechado', v.visivel ? 'Está no site. Clique para esconder' : 'Está escondido. Clique para mostrar no site', v.visivel ? '' : 'apagado') +
         botaoIco('edita-video', 'lapis', 'Editar') + botaoIco('apaga-video', 'lixo', 'Apagar') + '</td></tr>').join('') + '</tbody></table></div>'
     : '<p class="vazio">Nenhum vídeo cadastrado. Clique em "Adicionar vídeo" e ele aparece no seu site.</p>') + '</section>';
-  return numeros + '<div class="duas">' + grafico + chegada + '</div>' + tabela;
+  return numeros + '<div class="duas">' + grafico + chegada + '</div><div class="duas">' + blocoVideosAbertos(ev) + blocoSecoes(ev, total) + '</div>' + tabela;
 }
 function formVideo(v) {
   const nichos = [...new Set(NICHOS_SITE.concat(dados.videos.map(x => x.nicho).filter(Boolean)))];

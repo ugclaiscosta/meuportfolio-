@@ -834,7 +834,7 @@
       <span class="eyebrow">Mídia kit</span>
       <h2 id="lead-title">Quer meu mídia kit completo?</h2>
       <p id="lead-desc">Deixa seu nome e e-mail que eu te mando valores, formatos e resultados das campanhas.</p>
-      <!-- Para receber os contatos de verdade, use o mesmo esquema do Formspree explicado no formulário de contato -->
+      <!-- Quem preencher aparece no painel, na aba Marcas, como Lead -->
       <form id="lead-form" novalidate>
         <div class="field">
           <label for="l-nome">Seu nome</label>
@@ -844,7 +844,9 @@
           <label for="l-email">Seu e-mail</label>
           <input id="l-email" name="email" type="email" autocomplete="email" placeholder="voce@suamarca.com.br" required>
         </div>
+        <input class="so-leitor" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="btn btn-main">Quero receber</button>
+        <p class="form-erro" id="lead-erro" role="alert" hidden style="margin:1rem 0 0">Não consegui enviar agora. Tente de novo ou me chame no <a href="https://wa.me/5579998160598" target="_blank" rel="noopener">WhatsApp</a>.</p>
       </form>
     </div>
     <div class="form-success" id="lead-success" role="status" hidden tabindex="-1">
@@ -1661,9 +1663,24 @@ const Player = (function () {
       else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
     }
   });
-  form.addEventListener('submit', e => {
+  /* Entra na aba Marcas do painel, como Lead. Só diz "prontinho" depois que o banco confirma. */
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
+    const nome = form.nome.value.trim();
+    if (!nome) { form.nome.value = ''; form.reportValidity(); return; }
+    const botao = form.querySelector('[type=submit]'), falhou = document.getElementById('lead-erro');
+    falhou.hidden = true;
+    if (!form.site.value) {
+      botao.disabled = true;
+      let certo = false;
+      try {
+        const r = await window.banco.from('marcas').insert({ nome: nome.slice(0, 120), email: form.email.value.trim(), situacao: 'Lead', obs: 'Pediu o mídia kit pela janelinha do site.' });
+        certo = !r.error;
+      } catch (err) { certo = false; }
+      botao.disabled = false;
+      if (!certo) { falhou.hidden = false; return; }
+    }
     document.getElementById('lead-content').hidden = true;
     const ok = document.getElementById('lead-success');
     ok.hidden = false;
@@ -1712,15 +1729,44 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!igual(trabalhos, TRABALHOS)) { montaTrabalhos(nichos, trabalhos); ligaPrevia(); }
   })().catch(() => {});
 
-  (async () => {
-    /* uma visita por pessoa a cada vez que ela abre o site; as suas, com o painel aberto, não contam */
-    if (location.hostname !== 'ugclaiscosta.github.io' || navigator.webdriver) return;
-    try { if (sessionStorage.getItem('laiscosta_visita')) return; } catch (err) {}
-    const { data } = await window.banco.auth.getSession();
-    if (data && data.session) return;
-    const r = await window.banco.from('visitas').insert({ pagina: location.pathname.slice(0, 200), origem: deOndeVeio() });
-    if (!r.error) try { sessionStorage.setItem('laiscosta_visita', '1'); } catch (err) {}
-  })().catch(() => {});
+  /* O que vai para o painel, sempre sem nada da pessoa:
+       a visita (o endereço da página), "video:" + link do vídeo aberto,
+       "secao:" + parte do site que apareceu na tela e "clique:" + contato clicado.
+     Cada coisa conta uma vez só por pessoa a cada vez que ela abre o site.
+     As suas, com o painel aberto neste navegador, não contam. */
+  const conta = location.hostname === 'ugclaiscosta.github.io' && !navigator.webdriver;
+  const souEu = conta ? window.banco.auth.getSession().then(r => !!(r.data && r.data.session)).catch(() => true) : Promise.resolve(true);
+  const origem = deOndeVeio();
+  function registra(pagina) {
+    pagina = String(pagina).slice(0, 200);
+    const chave = 'laiscosta_' + pagina;
+    try { if (sessionStorage.getItem(chave)) return; sessionStorage.setItem(chave, '1'); } catch (err) {}
+    souEu.then(async eu => {
+      if (eu) return;
+      const r = await window.banco.from('visitas').insert({ pagina: pagina, origem: origem });
+      if (r.error) try { sessionStorage.removeItem(chave); } catch (err) {}
+    }).catch(() => {});
+  }
+  if (!conta) return;
+  registra(location.pathname);
+
+  document.addEventListener('click', e => {
+    const v = e.target.closest('[data-video]');
+    if (v) { registra('video:' + v.dataset.video); return; }
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    const qual = /wa\.me|whatsapp/i.test(h) ? 'WhatsApp' : /^mailto:/i.test(h) ? 'E-mail' : /instagram\.com/i.test(h) ? 'Instagram' : /tiktok\.com/i.test(h) ? 'TikTok' : '';
+    if (qual) registra('clique:' + qual);
+  }, true);
+
+  /* uma parte conta como vista quando passa pelo meio da tela */
+  if ('IntersectionObserver' in window) {
+    const olho = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { registra('secao:' + x.target.id); olho.unobserve(x.target); } }), { rootMargin: '-45% 0px -45% 0px' });
+    ['inicio', 'sobre', 'destaques', 'trabalhos', 'servicos', 'numeros', 'feedbacks', 'contato'].forEach(id => { const s = document.getElementById(id); if (s) olho.observe(s); });
+  }
+
+  window.registraNoPainel = registra;
 });
 function deOndeVeio() {
   const marcado = new URLSearchParams(location.search).get('utm_source');
